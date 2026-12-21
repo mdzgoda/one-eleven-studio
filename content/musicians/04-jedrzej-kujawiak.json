@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/jedrzej-kujawiak.jpg",
+  "name": "Jędrzej Kujawiak",
+  "role": "Klarnet",
+  "bio": "Muzyk sesyjny, klarnecista, kameralista oraz aranżer (absolwent klasy klarnetu prof. dr. hab. Bogusława Jakubowskiego na Akademii Sztuki w Szczecinie, laureat prestiżowych nagród m.in. Prezydenta Miasta Szczecin, Marszałka Województwa Zachodniopomorskiego oraz Ministra Kultury i Dziedzictwa Narodowego).\n\nWszechstronny instrumentalista posiadający bogate doświadczenie sceniczne, studyjne, solowe oraz orkiestrowe, zdobyte w Polsce i za granicą. W studiu nagrań oferuje najwyższą precyzję wykonawczą, plastyczność brzmienia oraz pełną swobodę stylistyczną – od szlachetnej klasyki, przez muzykę rozrywkową, aż po żywiołowe brzmienia klezmerskie. Indywidualne podejście do każdego utworu pozwala mu idealnie dopasować charakter instrumentu do klimatu konkretnej produkcji.",
+  "sections": [
+    {
+      "heading": "Instrumentarium i specjalizacja",
+      "items": [
+        "Instrumentarium: klarnet (brzmienia solowe, kameralne i orkiestrowe).",
+        "Stylistyka: muzyka klasyczna, rozrywkowa oraz klezmerska.",
+        "Aranżacje: opracowywanie aranżacji utworów klasycznych i rozrywkowych, ze szczególnym uwzględnieniem składów opartych na instrumentach dętych oraz fortepianie."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Rejestracja profesjonalnych partii klarnetu (partie solowe, wiodące tematy, tła oraz sekcje dęte) do różnorodnych projektów muzycznych.",
+        "Przygotowywanie przystępnych aranżacji na potrzeby nagrań studyjnych oraz wykonań kameralnych.",
+        "Współpraca przy produkcjach z pogranicza muzyki klasycznej, filmowej, rozrywkowej, folkowej oraz klezmerskiej.",
+        "Wsparcie merytoryczne i wykonawcze w doborze artykulacji oraz charakteru partii instrumentów dętych do potrzeb danej kompozycji."
+      ]
+    }
+  ]
+}
