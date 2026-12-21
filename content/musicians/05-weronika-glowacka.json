@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/weronika-glowacka.jpg",
+  "name": "Weronika Głowacka",
+  "role": "Flet poprzeczny",
+  "bio": "Muzyk sesyjny, flecistka, solistka oraz kameralistka (absolwentka Akademii Sztuki w Szczecinie w klasie fletu dr hab. Renaty Guzik, prof. AS, laureatka licznych konkursów w Polsce i za granicą oraz stypendystka Ministra Kultury i Dziedzictwa Narodowego i Miasta Szczecin).\n\nWszechstronna instrumentalistka łącząca bogate doświadczenie koncertowe, orkiestrowe i studyjne z nieustannym poszukiwaniem nowych barw dźwiękowych. W studiu nagrań oferuje szlachetne, plastyczne brzmienie oraz pełną swobodę stylistyczną – od muzyki klasycznej różnych epok, po repertuar rozrywkowy i współczesne projekty. Otwartość na artystyczne wyzwania sprawia, że z łatwością dopasowuje charakter partii fletu do założeń konkretnej produkcji.",
+  "sections": [
+    {
+      "heading": "Instrumentarium i specjalizacja",
+      "items": [
+        "Instrumentarium: flet poprzeczny (brzmienia solowe, kameralne i orkiestrowe).",
+        "Stylistyka: muzyka klasyczna różnych epok, repertuar rozrywkowy oraz projekty przekrojowe.",
+        "Charakterystyka wykonawcza: wysoka kultura dźwięku, elastyczność stylistyczna i doświadczenie w pracy zespołowej oraz solowej."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Rejestracja profesjonalnych partii fletu (partie solowe, liryczne tematy, tła oraz wielowarstwowe sekcje dęte) do zróżnicowanych projektów muzycznych.",
+        "Współpraca przy produkcjach z pogranicza muzyki klasycznej, filmowej, rozrywkowej, teatralnej oraz ilustracyjnej.",
+        "Udział w nagraniach kameralnych i orkiestrowych wymagających najwyższej precyzji i spójności brzmieniowej.",
+        "Wsparcie wykonawcze w doborze barwy, artykulacji oraz charakteru partii fletowych do potrzeb danej kompozycji."
+      ]
+    }
+  ]
+}

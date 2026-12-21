@@ -1,6 +1,26 @@
 {
   "visible": true,
+  "photoSrc": "/uploads/jakub-studencki.jpg",
   "name": "Jakub Studencki",
-  "role": "Akordeon",
-  "bio": ""
+  "role": "Akordeon · Puzon",
+  "bio": "Muzyk sesyjny, akordeonista, puzonista, kameralista oraz aranżer, specjalizujący się w muzyce etnicznej, tradycyjnej, rozrywkowej i klasycznej (wieloletni reprezentant polskiej sceny ludowej na największych międzynarodowych festiwalach organizowanych przez FIDAF w barwach zespołu „Mali Gorzowiacy”).\n\nWszechstronny instrumentalista łączący głębokie zakorzenienie w polskim i światowym folklorze z pasją do instrumentów dętych blaszanych oraz bogatym doświadczeniem w orkiestrach dętych i orkiestrach instrumentów naturalnych. W warunkach studyjnych dostarcza zarówno autentycznych, pełnych ekspresji brzmień ludowych i akordeonowych, jak i precyzyjnych, szlachetnych partii dętych oraz przemyślanych opracowań kameralnych.",
+  "sections": [
+    {
+      "heading": "Instrumentarium i specjalizacja",
+      "items": [
+        "Instrumentarium: akordeon (brzmienia solowe, akompaniujące i ludowe) oraz puzon (współpraca z orkiestrami dętymi oraz orkiestrami instrumentów naturalnych).",
+        "Stylistyka: muzyka etniczna i tradycyjna (polski i międzynarodowy folklor), muzyka rozrywkowa oraz klasyczna.",
+        "Aranżacje: opracowywanie aranżacji na instrumenty dęte oraz składy kameralne (w szczególności kwartety i kwintety)."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Rejestracja profesjonalnych partii akordeonu (wiodące tematy, akompaniamenty, tła harmoniczne oraz żywiołowe partie folkowe) w gatunkach rozrywkowych, klasycznych i ludowych.",
+        "Nagrywanie partii puzonu oraz budowanie wielowarstwowych sekcji dętych blaszanych do różnorodnych produkcji muzycznych.",
+        "Przygotowywanie autorskich aranżacji na instrumenty dęte, kwartety oraz kwintety na potrzeby nagrań studyjnych i projektów kameralnych.",
+        "Wsparcie wykonawcze i merytoryczne w zakresie stylistyki ludowej, artykulacji oraz doboru brzmienia instrumentów dętych i akordeonu do charakteru utworu."
+      ]
+    }
+  ]
 }
