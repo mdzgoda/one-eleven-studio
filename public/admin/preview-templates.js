@@ -61,7 +61,6 @@ function SitePreview({ entry, getAsset }) {
   var crewPage = val(entry, ['crewPage']) || {};
   var classicalPage = val(entry, ['classicalPage']) || {};
   var workPage = val(entry, ['workPage']) || {};
-  var galleryPage = val(entry, ['galleryPage']) || {};
   var bookingPage = val(entry, ['bookingPage']) || {};
   var footer = val(entry, ['footer']) || {};
   var social = footer.socialLinks || [];
@@ -82,7 +81,6 @@ function SitePreview({ entry, getAsset }) {
         h('span', null, 'Sprzęt'),
         h('span', null, 'Muzycy Sesyjni'),
         h('span', null, 'Realizacje'),
-        h('span', null, 'Galeria'),
         h('span', null, 'Ekipa'),
         h('span', { style: { color: 'var(--accent)', border: '1px solid var(--accent)', padding: '3px 9px' } }, 'Rezerwacja')
       )
@@ -172,14 +170,6 @@ function SitePreview({ entry, getAsset }) {
       { style: { padding: '18px 28px', opacity: home.showWork === false ? 0.4 : 1 } },
       h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: 8 } }, workPage.eyebrow),
       h('h2', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: 0 } }, workPage.title)
-    ),
-
-    h(SectionLabel, null, 'Strona: Galeria (/gallery)', galleryPage.visible === false && h(HiddenBadge)),
-    h(
-      'div',
-      { style: { padding: '18px 28px', opacity: galleryPage.visible === false ? 0.4 : 1 } },
-      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: 8 } }, galleryPage.eyebrow),
-      h('h2', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: 0 } }, galleryPage.title)
     ),
 
     h(SectionLabel, null, 'Strona: Ekipa (/crew)', crewPage.visible === false && h(HiddenBadge)),
@@ -367,32 +357,18 @@ function PortfolioPreview({ entry, getAsset }) {
   );
 }
 
-function WorkCategoryPreview({ entry }) {
-  var d = val(entry, []) || {};
-  return h(
-    EntryFrame,
-    { label: 'Kategoria nagrań — strona "Realizacje"', hidden: d.visible === false },
-    h(
-      'div',
-      { style: { padding: '28px 24px' } },
-      h('h3', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: '0 0 10px' } }, d.name),
-      d.intro && h('p', { style: { fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 } }, d.intro)
-    )
-  );
-}
-
-function GalleryAlbumPreview({ entry, getAsset }) {
+function WorkCategoryPreview({ entry, getAsset }) {
   var d = val(entry, []) || {};
   var photos = d.photos || [];
   return h(
     EntryFrame,
-    { label: 'Album — strona "Galeria"', hidden: d.visible === false },
+    { label: 'Kategoria — strona "Realizacje" (nagrania, a pod nimi zdjęcia)', hidden: d.visible === false },
     h(
       'div',
       { style: { padding: '28px 24px' } },
       h('h3', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: '0 0 10px' } }, d.name),
       d.intro && h('p', { style: { fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 16px' } }, d.intro),
-      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-quiet)', textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 10 } }, 'Zdjęcia w albumie: ' + photos.length),
+      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-quiet)', textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 10 } }, 'Zdjęcia w kategorii: ' + photos.length),
       h(
         'div',
         { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 } },
@@ -426,7 +402,6 @@ CMS.registerPreviewTemplate('gear', GearPreview);
 CMS.registerPreviewTemplate('crew', makePersonPreview('Karta osoby — sekcja "Ekipa" i strona "Ekipa"'));
 CMS.registerPreviewTemplate('musicians', makePersonPreview('Karta muzyka — sekcja i strona "Muzycy Sesyjni"'));
 CMS.registerPreviewTemplate('stats', StatPreview);
-CMS.registerPreviewTemplate('gallery', GalleryAlbumPreview);
 CMS.registerPreviewTemplate('workCategories', WorkCategoryPreview);
 CMS.registerPreviewTemplate('portfolio', PortfolioPreview);
 CMS.registerPreviewTemplate('testimonials', TestimonialPreview);

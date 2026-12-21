@@ -4,6 +4,7 @@ import { Footer } from '../components/navigation/Footer';
 import { Eyebrow } from '../components/core/Eyebrow';
 import { TrackRow } from '../components/cards/TrackRow';
 import { InlinePlayer } from '../components/player/InlinePlayer';
+import { Gallery } from '../components/gallery/Gallery';
 import { site, portfolio, workCategories } from '../content';
 import { useBreakpoint, pick } from '../hooks/useBreakpoint';
 
@@ -18,9 +19,10 @@ const slug = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-// Categories come from the CMS; recordings with no (or an unknown) category
-// are collected under a final "other" heading. Categories with no recordings
-// stay hidden.
+// Categories come from the CMS and carry both the recordings and the photos of
+// a session: recordings first (people listen before they look), photos below.
+// Recordings with no (or an unknown) category are collected under a final
+// "other" heading. Categories with neither recordings nor photos stay hidden.
 function buildSections() {
   const known = new Set(workCategories.map((c) => c.name));
   const sections = workCategories.map((c) => ({
@@ -28,10 +30,11 @@ function buildSections() {
     title: c.name,
     intro: c.intro,
     tracks: portfolio.filter((p) => p.category === c.name),
+    photos: (c.photos || []).filter((p) => p.photo),
   }));
   const others = portfolio.filter((p) => !known.has(p.category));
-  if (others.length) sections.push({ id: 'pozostale', title: workPage.otherHeading, tracks: others });
-  return sections.filter((s) => s.tracks.length);
+  if (others.length) sections.push({ id: 'pozostale', title: workPage.otherHeading, tracks: others, photos: [] });
+  return sections.filter((s) => s.tracks.length || s.photos.length);
 }
 
 const sections = buildSections();
@@ -82,11 +85,18 @@ export function Work() {
             {s.intro && (
               <p style={{ fontSize: sm ? 15 : 16, lineHeight: 1.6, color: 'var(--text-secondary)', maxWidth: 760, margin: '0 0 24px' }}>{s.intro}</p>
             )}
-            <div style={{ maxWidth: 760, borderTop: '1px solid var(--border-soft)' }}>
-              {s.tracks.map((t) => (
-                <TrackRow key={t.caption} {...t} />
-              ))}
-            </div>
+            {s.tracks.length > 0 && (
+              <div style={{ maxWidth: 760, borderTop: '1px solid var(--border-soft)' }}>
+                {s.tracks.map((t) => (
+                  <TrackRow key={t.caption} {...t} />
+                ))}
+              </div>
+            )}
+            {s.photos.length > 0 && (
+              <div style={{ marginTop: s.tracks.length ? (sm ? 28 : 40) : 0 }}>
+                <Gallery photos={s.photos} label={s.title} />
+              </div>
+            )}
           </section>
         ))}
       </div>

@@ -108,16 +108,9 @@ collections:
             widget: object
             fields:
               - { label: Eyebrow, name: eyebrow, widget: string }
-              - { label: Tytuł, name: title, widget: string, hint: 'Strona z samymi nagraniami audio: na górze odtwarzacz, niżej nagrania pogrupowane w kategorie. Pokazuje się, gdy włączone jest "Pokaż: Realizacje". Zdjęcia są na osobnej stronie Galeria.' }
+              - { label: Tytuł, name: title, widget: string, hint: 'Na górze odtwarzacz, niżej kategorie — w każdej najpierw nagrania, a pod nimi zdjęcia z sesji. Pokazuje się, gdy włączone jest "Pokaż: Realizacje".' }
               - { label: 'Nagłówek — pozostałe nagrania', name: otherHeading, widget: string, hint: 'Nagrania bez wybranej kategorii trafiają pod ten nagłówek' }
               - { label: 'Przycisk na stronie głównej', name: teaserLabel, widget: string, required: false, hint: 'Pod siatką okładek na stronie głównej, prowadzi do strony Realizacje' }
-          - label: Strona Galeria
-            name: galleryPage
-            widget: object
-            fields:
-              - { label: 'Pokaż stronę /gallery', name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć link "Galeria" w menu i całą stronę /gallery (bezpośrednie wejście przekieruje na stronę główną)' }
-              - { label: Eyebrow, name: eyebrow, widget: string }
-              - { label: Tytuł, name: title, widget: string, hint: 'Strona z samymi zdjęciami, pogrupowanymi w albumy. Nagrania audio są na stronie Realizacje.' }
           - label: Strona rezerwacji
             name: bookingPage
             widget: object
@@ -253,37 +246,25 @@ collections:
       - { label: Wartość, name: value, widget: string }
       - { label: Etykieta, name: label, widget: string }
 
-  - name: gallery
-    label: 'Galeria — albumy ze zdjęciami'
-    folder: content/gallery
-    create: true
-    slug: '{{fields.name}}'
-    extension: json
-    format: json
-    fields:
-      - { label: Widoczny, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć cały album bez usuwania zdjęć. Album bez zdjęć sam się nie wyświetla.' }
-      - { label: Nazwa, name: name, widget: string, hint: 'np. Muzyka dawna' }
-      - { label: Wstęp, name: intro, widget: text, required: false, hint: 'Opcjonalny krótki opis pod nagłówkiem albumu' }
-      - label: Zdjęcia
-        name: photos
-        widget: list
-        required: false
-        hint: 'Zdjęcia wyświetlają się w kolejności listy i otwierają się w powiększeniu po kliknięciu'
-        fields:
-          - { label: Zdjęcie, name: photo, widget: image }
-          - { label: Podpis, name: caption, widget: string, required: false, hint: 'Opcjonalny — pokazywany w powiększeniu' }
-
   - name: workCategories
-    label: 'Realizacje — kategorie nagrań'
+    label: 'Realizacje — kategorie (zdjęcia i opis)'
     folder: content/work-categories
     create: true
     slug: '{{fields.name}}'
     extension: json
     format: json
     fields:
-      - { label: Widoczna, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć całą kategorię nagrań bez usuwania treści. Kategoria bez nagrań sama się nie wyświetla.' }
+      - { label: Widoczna, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć całą kategorię (nagrania i zdjęcia) bez usuwania treści. Kategoria bez nagrań i bez zdjęć sama się nie wyświetla.' }
       - { label: Nazwa, name: name, widget: string, hint: 'np. Muzyka dawna. Po tej nazwie nagrania są przypisywane do kategorii — po jej zmianie wybierz kategorię ponownie w nagraniach.' }
       - { label: Wstęp, name: intro, widget: text, required: false, hint: 'Opcjonalny krótki opis pod nagłówkiem kategorii' }
+      - label: Zdjęcia
+        name: photos
+        widget: list
+        required: false
+        hint: 'Zdjęcia z sesji — wyświetlają się pod nagraniami tej kategorii, w kolejności listy, i otwierają się w powiększeniu po kliknięciu'
+        fields:
+          - { label: Zdjęcie, name: photo, widget: image }
+          - { label: Podpis, name: caption, widget: string, required: false, hint: 'Opcjonalny — pokazywany w powiększeniu' }
 
   - name: portfolio
     label: 'Realizacje — nagrania audio'
@@ -294,7 +275,7 @@ collections:
     format: json
     fields:
       - { label: Widoczny, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć ten kafelek bez usuwania jego treści' }
-      - { label: Kategoria, name: category, widget: relation, collection: workCategories, search_fields: [name], value_field: name, display_fields: [name], required: false, hint: 'Do której kategorii na stronie Realizacje należy nagranie. Bez kategorii trafia do "pozostałych".' }
+      - { label: Kategoria, name: category, widget: relation, collection: workCategories, search_fields: [name], value_field: name, display_fields: [name], required: false, hint: 'Do której kategorii na stronie Realizacje należy nagranie (zdjęcia kategorii pokażą się pod jej nagraniami). Bez kategorii trafia do "pozostałych".' }
       - { label: Zdjęcie, name: photo, widget: image, required: false, hint: 'Opcjonalne — okładka nagrania, jeśli dodana, zastępuje kolorowy kafelek czarno-białym zdjęciem' }
       - { label: 'Kolor tła', name: bg, widget: color, hint: 'Używany jako kafelek, gdy nie dodano zdjęcia' }
       - { label: Podpis, name: caption, widget: string }

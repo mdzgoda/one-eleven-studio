@@ -24,7 +24,7 @@
     "ctaButtonLabel": "Sprawdź Dostępność",
     "showRooms": true,
     "showRentals": true,
-    "showWork": false,
+    "showWork": true,
     "showTestimonials": true
   },
   "gearPage": {
@@ -98,11 +98,6 @@
     "title": "Najpierw posłuchaj.",
     "otherHeading": "Pozostałe realizacje",
     "teaserLabel": "Zobacz wszystkie realizacje"
-  },
-  "galleryPage": {
-    "visible": true,
-    "eyebrow": "Zdjęcia",
-    "title": "Galeria."
   },
   "bookingPage": {
     "visible": true,

@@ -6,7 +6,6 @@ import { Classical } from './pages/Classical';
 import { Gear } from './pages/Gear';
 import { Musicians } from './pages/Musicians';
 import { Work } from './pages/Work';
-import { Photos } from './pages/Photos';
 import { Crew } from './pages/Crew';
 import { Booking } from './pages/Booking';
 import { PlayerProvider } from './context/PlayerContext';
@@ -41,7 +40,6 @@ function App() {
           <Route path="/gear" element={<Gear />} />
           <Route path="/musicians" element={<Musicians />} />
           <Route path="/work" element={<Work />} />
-          <Route path="/gallery" element={<Photos />} />
           <Route path="/crew" element={<Crew />} />
           <Route path="/book" element={<Booking />} />
         </Routes>

@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { site } from '../../content';
 import { useIsMobile } from '../../hooks/useBreakpoint';
 
-const { branding, home, gearPage, crewPage, classicalPage, galleryPage, bookingPage } = site;
+const { branding, home, gearPage, crewPage, classicalPage, bookingPage } = site;
 
 function NavLink({ href, children, accent, current, onClick, big }) {
   const [hover, setHover] = useState(false);
@@ -69,7 +69,6 @@ export function NavHeader() {
     gearPage.visible !== false && { href: '/gear', label: 'Sprzęt' },
     home.showRentals !== false && { href: '/musicians', label: 'Muzycy Sesyjni' },
     home.showWork !== false && { href: '/work', label: 'Realizacje' },
-    galleryPage.visible !== false && { href: '/gallery', label: 'Galeria' },
     crewPage.visible !== false && { href: '/crew', label: 'Ekipa' },
   ].filter(Boolean);
 

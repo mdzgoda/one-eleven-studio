@@ -40,7 +40,3 @@ export const testimonials = loadCollection(
 export const workCategories = loadCollection(
   import.meta.glob('../../content/work-categories/*.json', { eager: true, import: 'default' })
 );
-
-export const galleries = loadCollection(
-  import.meta.glob('../../content/gallery/*.json', { eager: true, import: 'default' })
-);
