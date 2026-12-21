@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { usePlayer } from '../../context/PlayerContext';
 import { useBreakpoint, pick } from '../../hooks/useBreakpoint';
 
-function fmtTime(s) {
+export function fmtTime(s) {
   const m = Math.floor(s / 60);
   const sec = Math.floor(s % 60);
   return `${m}:${String(sec).padStart(2, '0')}`;
 }
 
-function PlayIcon({ size = 12 }) {
+export function PlayIcon({ size = 12 }) {
   return (
     <div
       style={{
@@ -23,7 +24,7 @@ function PlayIcon({ size = 12 }) {
   );
 }
 
-function PauseIcon({ size = 12 }) {
+export function PauseIcon({ size = 12 }) {
   return (
     <div style={{ display: 'flex', gap: size * 0.28 }}>
       <div style={{ width: size * 0.32, height: size * 1.15, background: 'currentColor' }} />
@@ -32,7 +33,7 @@ function PauseIcon({ size = 12 }) {
   );
 }
 
-function IconButton({ onClick, label, active, children }) {
+export function IconButton({ onClick, label, active, children }) {
   const [hover, setHover] = useState(false);
   return (
     <button
@@ -60,7 +61,7 @@ function IconButton({ onClick, label, active, children }) {
   );
 }
 
-function ScrubBar({ elapsed, duration, onSeek }) {
+export function ScrubBar({ elapsed, duration, onSeek }) {
   const trackRef = useRef(null);
   const [hoverX, setHoverX] = useState(null);
   const pct = duration ? Math.min(100, (elapsed / duration) * 100) : 0;
@@ -139,7 +140,9 @@ function ScrubBar({ elapsed, duration, onSeek }) {
 
 export function PlayerBar() {
   const { track, playing, elapsed, duration, toggle, close, seek } = usePlayer();
-  const visible = !!track;
+  const { pathname } = useLocation();
+  // The Realizacje page has its own player at the top, so the fixed bar steps aside there
+  const visible = !!track && pathname !== '/work';
   const bp = useBreakpoint();
   const sm = bp === 'sm';
   const padX = pick({ sm: 16, md: 32, lg: 52 }, bp);

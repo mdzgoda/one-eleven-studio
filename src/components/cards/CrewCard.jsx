@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function CornerMark({ style }) {
+export function CornerMark({ style }) {
   return (
     <svg width="14" height="10" viewBox="0 0 18 12" style={style} fill="none">
       <path d="M1 1H17M1 1V11" stroke="var(--text-quiet)" strokeWidth="1.6" strokeLinecap="square" />
@@ -8,7 +8,7 @@ function CornerMark({ style }) {
   );
 }
 
-export function CrewCard({ name, role, bio, photoSrc, awards }) {
+export function CrewCard({ name, role, bio, photoSrc, awards, sections }) {
   const paragraphs = (bio || '').split(/\n\s*\n/).filter(Boolean);
   const [hover, setHover] = useState(false);
   return (
@@ -43,6 +43,30 @@ export function CrewCard({ name, role, bio, photoSrc, awards }) {
           </ul>
         </div>
       )}
+      {(sections || []).map((sec) => (
+        <div key={sec.heading} style={{ marginTop: 16 }}>
+          <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 8 }}>
+            {sec.heading}
+          </div>
+          <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+            {(sec.items || []).map((it) => {
+              // "Label: text" items get the label emphasised
+              const m = it.match(/^([^:]{1,60}):\s+([\s\S]*)$/);
+              return (
+                <li key={it} style={{ fontSize: 12, color: 'var(--text-tertiary)', lineHeight: 1.5, marginBottom: 8 }}>
+                  {m ? (
+                    <>
+                      <span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>{m[1]}:</span> {m[2]}
+                    </>
+                  ) : (
+                    it
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

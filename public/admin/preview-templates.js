@@ -59,6 +59,9 @@ function SitePreview({ entry, getAsset }) {
   var home = val(entry, ['home']) || {};
   var gearPage = val(entry, ['gearPage']) || {};
   var crewPage = val(entry, ['crewPage']) || {};
+  var classicalPage = val(entry, ['classicalPage']) || {};
+  var workPage = val(entry, ['workPage']) || {};
+  var galleryPage = val(entry, ['galleryPage']) || {};
   var bookingPage = val(entry, ['bookingPage']) || {};
   var footer = val(entry, ['footer']) || {};
   var social = footer.socialLinks || [];
@@ -74,10 +77,14 @@ function SitePreview({ entry, getAsset }) {
       h(
         'div',
         { style: { display: 'flex', gap: 20, fontFamily: 'var(--font-body)', fontSize: 12 } },
-        h('span', null, 'Studio'),
+        h('span', null, 'Sale'),
+        h('span', null, 'Klasyka'),
         h('span', null, 'Sprzęt'),
+        h('span', null, 'Muzycy Sesyjni'),
+        h('span', null, 'Realizacje'),
+        h('span', null, 'Galeria'),
         h('span', null, 'Ekipa'),
-        h('span', { style: { color: 'var(--accent)' } }, 'Rezerwacja →')
+        h('span', { style: { color: 'var(--accent)', border: '1px solid var(--accent)', padding: '3px 9px' } }, 'Rezerwacja')
       )
     ),
 
@@ -132,7 +139,8 @@ function SitePreview({ entry, getAsset }) {
       h('div', { style: { opacity: home.showRentals === false ? 0.4 : 1 } }, h('span', { style: { color: 'var(--accent)' } }, home.rentEyebrow), ' — ', home.rentTitle, home.rentBody && h('p', { style: { color: 'var(--text-tertiary)', margin: '6px 0 0', lineHeight: 1.5, whiteSpace: 'pre-line' } }, home.rentBody), home.showRentals === false && h(HiddenBadge)),
       h('div', { style: { opacity: crewPage.visible === false ? 0.4 : 1 } }, h('span', { style: { color: 'var(--accent)' } }, home.crewEyebrow), ' — ', home.crewTitle, crewPage.visible === false && h(HiddenBadge)),
       h('div', { style: { opacity: home.showTestimonials === false ? 0.4 : 1 } }, h('span', { style: { color: 'var(--accent)' } }, home.testimonialsEyebrow), home.showTestimonials === false && h(HiddenBadge)),
-      h('div', { style: { opacity: home.showWork === false ? 0.4 : 1 } }, 'Statystyki i portfolio', home.showWork === false && h(HiddenBadge)),
+      h('div', { style: { opacity: home.showWork === false ? 0.4 : 1 } }, h('span', { style: { color: 'var(--accent)' } }, workPage.eyebrow), ' — statystyki i portfolio', home.showWork === false && h(HiddenBadge)),
+      h('div', { style: { opacity: classicalPage.visible === false ? 0.4 : 1 } }, h('span', { style: { color: 'var(--accent)' } }, classicalPage.eyebrow), ' — ', classicalPage.title, classicalPage.visible === false && h(HiddenBadge)),
       h('div', { style: { opacity: bookingPage.visible === false ? 0.4 : 1 } }, home.ctaTitle, ' · ', h('span', { style: { color: 'var(--accent)' } }, home.ctaButtonLabel), bookingPage.visible === false && h(HiddenBadge))
     ),
 
@@ -143,6 +151,35 @@ function SitePreview({ entry, getAsset }) {
       h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: 8 } }, gearPage.eyebrow),
       h('h2', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: '0 0 8px' } }, gearPage.title),
       h('p', { style: { fontSize: 13, color: 'var(--text-secondary)', margin: 0 } }, gearPage.subtitle)
+    ),
+
+    h(SectionLabel, null, 'Strona: Klasyka (/classical)', classicalPage.visible === false && h(HiddenBadge)),
+    h(
+      'div',
+      { style: { padding: '18px 28px', opacity: classicalPage.visible === false ? 0.4 : 1 } },
+      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: 8 } }, classicalPage.eyebrow),
+      h('h2', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 20, margin: '0 0 10px' } }, classicalPage.title),
+      h('p', { style: { fontSize: 13, color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5, whiteSpace: 'pre-line' } }, classicalPage.intro),
+      h('div', { style: { fontSize: 12, color: 'var(--text-tertiary)', lineHeight: 1.7 } },
+        [classicalPage.spaceHeading, classicalPage.audienceHeading, classicalPage.whyHeading].filter(Boolean).map(function (t, i) { return h('div', { key: i }, '• ', t); })
+      ),
+      h('div', { style: { fontSize: 12, color: 'var(--text-quiet)', marginTop: 10 } }, 'Zdjęcia sali: ', (classicalPage.photos || []).length, ' · Przycisk: ', classicalPage.ctaLabel)
+    ),
+
+    h(SectionLabel, null, 'Strona: Realizacje (/work)', home.showWork === false && h(HiddenBadge)),
+    h(
+      'div',
+      { style: { padding: '18px 28px', opacity: home.showWork === false ? 0.4 : 1 } },
+      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: 8 } }, workPage.eyebrow),
+      h('h2', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: 0 } }, workPage.title)
+    ),
+
+    h(SectionLabel, null, 'Strona: Galeria (/gallery)', galleryPage.visible === false && h(HiddenBadge)),
+    h(
+      'div',
+      { style: { padding: '18px 28px', opacity: galleryPage.visible === false ? 0.4 : 1 } },
+      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: 8 } }, galleryPage.eyebrow),
+      h('h2', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: 0 } }, galleryPage.title)
     ),
 
     h(SectionLabel, null, 'Strona: Ekipa (/crew)', crewPage.visible === false && h(HiddenBadge)),
@@ -160,6 +197,7 @@ function SitePreview({ entry, getAsset }) {
       h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: 8 } }, bookingPage.eyebrow),
       h('h2', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: '0 0 8px' } }, bookingPage.title),
       h('p', { style: { fontSize: 13, color: 'var(--text-secondary)', margin: '0 0 8px' } }, bookingPage.subtitle),
+      h('p', { style: { fontSize: 13, color: 'var(--text-tertiary)', margin: '0 0 8px' } }, 'Rodzaje sesji: ', (bookingPage.sessionTypes || []).join(' / ')),
       h('p', { style: { fontSize: 12, color: 'var(--text-quiet)', margin: 0 } }, '(po wysłaniu formularza): ', bookingPage.thankYou)
     ),
 
@@ -228,7 +266,7 @@ function GearPreview({ entry }) {
   var items = d.items || [];
   return h(
     EntryFrame,
-    { label: 'Grupa sprzętu — strony "Sprzęt" i sekcja "Magazyn Sprzętu"', hidden: d.visible === false },
+    { label: 'Grupa sprzętu — strona i sekcja "Sprzęt"', hidden: d.visible === false },
     h(
       'div',
       { style: { padding: '28px 24px' } },
@@ -248,61 +286,53 @@ function GearPreview({ entry }) {
   );
 }
 
-function RentalPreview({ entry }) {
-  var d = val(entry, []) || {};
-  return h(
-    EntryFrame,
-    { label: 'Karta pod sekcją "Muzyk Sesyjny & Instrument"', hidden: d.visible === false },
-    h(
-      'div',
-      { style: { padding: '28px 24px', maxWidth: 320, border: '1px solid var(--line-tag)' } },
+function makePersonPreview(label) {
+  return function PersonPreview({ entry, getAsset }) {
+    var d = val(entry, []) || {};
+    var photoSrc = resolveAsset(getAsset, d.photoSrc);
+    return h(
+      EntryFrame,
+      { label: label, hidden: d.visible === false },
       h(
         'div',
-        { style: { fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--accent)', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 14 } },
-        'Do Wypożyczenia'
-      ),
-      h('h3', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 17, margin: '0 0 10px' } }, d.name),
-      h('p', { style: { fontSize: 13, color: 'var(--text-tertiary)', lineHeight: 1.5, margin: '0 0 16px' } }, d.description),
-      h('span', { style: { fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: 13, color: 'var(--text-primary)' } }, 'Zapytaj →')
-    )
-  );
-}
-
-function CrewPreview({ entry, getAsset }) {
-  var d = val(entry, []) || {};
-  var photoSrc = resolveAsset(getAsset, d.photoSrc);
-  return h(
-    EntryFrame,
-    { label: 'Karta osoby — sekcja "Ekipa" i strona "Ekipa"', hidden: d.visible === false },
-    h(
-      'div',
-      { style: { padding: '28px 24px', maxWidth: 320 } },
-      photoSrc &&
-        h(
+        { style: { padding: '28px 24px', maxWidth: 320 } },
+        photoSrc &&
+          h(
+            'div',
+            { style: { width: '100%', aspectRatio: '1', background: 'var(--surface-media)', marginBottom: 16, overflow: 'hidden' } },
+            h('img', { src: photoSrc, style: { width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1)' } })
+          ),
+        h('div', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16, marginBottom: 4 } }, d.name),
+        h('div', { style: { fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--accent)', marginBottom: 10 } }, d.role),
+        h('p', { style: { fontSize: 13, color: 'var(--text-tertiary)', lineHeight: 1.5, margin: 0, whiteSpace: 'pre-line' } }, d.bio),
+        d.awards && d.awards.length > 0 && h(
           'div',
-          { style: { width: '100%', aspectRatio: '1', background: 'var(--surface-media)', marginBottom: 16, overflow: 'hidden' } },
-          h('img', { src: photoSrc, style: { width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1)' } })
+          { style: { marginTop: 16 } },
+          h('div', { style: { fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 8 } }, 'Wybrane nagrody i wyróżnienia'),
+          d.awards.map(function (a, i) {
+            return h('div', { key: i, style: { fontSize: 12, color: 'var(--text-tertiary)', lineHeight: 1.5, marginBottom: 6 } }, a);
+          })
         ),
-      h('div', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16, marginBottom: 4 } }, d.name),
-      h('div', { style: { fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--accent)', marginBottom: 10 } }, d.role),
-      h('p', { style: { fontSize: 13, color: 'var(--text-tertiary)', lineHeight: 1.5, margin: 0, whiteSpace: 'pre-line' } }, d.bio),
-      d.awards && d.awards.length > 0 && h(
-        'div',
-        { style: { marginTop: 16 } },
-        h('div', { style: { fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 8 } }, 'Wybrane nagrody i wyróżnienia'),
-        d.awards.map(function (a, i) {
-          return h('div', { key: i, style: { fontSize: 12, color: 'var(--text-tertiary)', lineHeight: 1.5, marginBottom: 6 } }, a);
+        d.sections && d.sections.map(function (sec, i) {
+          return h(
+            'div',
+            { key: 's' + i, style: { marginTop: 16 } },
+            h('div', { style: { fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 8 } }, sec.heading),
+            (sec.items || []).map(function (it, j) {
+              return h('div', { key: j, style: { fontSize: 12, color: 'var(--text-tertiary)', lineHeight: 1.5, marginBottom: 6 } }, it);
+            })
+          );
         })
       )
-    )
-  );
+    );
+  };
 }
 
 function StatPreview({ entry }) {
   var d = val(entry, []) || {};
   return h(
     EntryFrame,
-    { label: 'Statystyka — sekcja "Prace" na stronie głównej', hidden: d.visible === false },
+    { label: 'Statystyka — sekcja "Realizacje" na stronie głównej', hidden: d.visible === false },
     h(
       'div',
       { style: { padding: '28px 24px' } },
@@ -317,7 +347,7 @@ function PortfolioPreview({ entry, getAsset }) {
   var photoSrc = resolveAsset(getAsset, d.photo);
   return h(
     EntryFrame,
-    { label: 'Kafelek portfolio — sekcja "Prace" na stronie głównej', hidden: d.visible === false },
+    { label: 'Kafelek portfolio — sekcja i strona "Realizacje"', hidden: d.visible === false },
     h(
       'div',
       { style: { padding: '28px 24px', maxWidth: 180 } },
@@ -327,10 +357,49 @@ function PortfolioPreview({ entry, getAsset }) {
         photoSrc && h('img', { src: photoSrc, style: { width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.05)' } })
       ),
       h('div', { style: { fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--text-tertiary)' } }, d.caption),
+      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-quiet)', marginTop: 6, textTransform: 'uppercase', letterSpacing: '.05em' } }, d.category ? 'Kategoria: ' + d.category : 'Bez kategorii'),
       h(
         'div',
         { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: d.audioSrc ? 'var(--accent)' : 'var(--text-quiet)', marginTop: 6, textTransform: 'uppercase', letterSpacing: '.05em' } },
         d.audioSrc ? 'Prawdziwe audio podpięte' : 'Bez pliku — odtwarzanie symulowane'
+      )
+    )
+  );
+}
+
+function WorkCategoryPreview({ entry }) {
+  var d = val(entry, []) || {};
+  return h(
+    EntryFrame,
+    { label: 'Kategoria nagrań — strona "Realizacje"', hidden: d.visible === false },
+    h(
+      'div',
+      { style: { padding: '28px 24px' } },
+      h('h3', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: '0 0 10px' } }, d.name),
+      d.intro && h('p', { style: { fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 } }, d.intro)
+    )
+  );
+}
+
+function GalleryAlbumPreview({ entry, getAsset }) {
+  var d = val(entry, []) || {};
+  var photos = d.photos || [];
+  return h(
+    EntryFrame,
+    { label: 'Album — strona "Galeria"', hidden: d.visible === false },
+    h(
+      'div',
+      { style: { padding: '28px 24px' } },
+      h('h3', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22, margin: '0 0 10px' } }, d.name),
+      d.intro && h('p', { style: { fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 16px' } }, d.intro),
+      h('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-quiet)', textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 10 } }, 'Zdjęcia w albumie: ' + photos.length),
+      h(
+        'div',
+        { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 } },
+        photos.map(function (p, i) {
+          var src = resolveAsset(getAsset, p && p.photo);
+          return h('div', { key: i, style: { aspectRatio: '1', background: 'var(--surface-media)', overflow: 'hidden' } }, src && h('img', { src: src, style: { width: '100%', height: '100%', objectFit: 'cover' } }));
+        })
       )
     )
   );
@@ -354,8 +423,10 @@ CMS.registerPreviewStyle('preview.css');
 CMS.registerPreviewTemplate('site', SitePreview);
 CMS.registerPreviewTemplate('rooms', RoomPreview);
 CMS.registerPreviewTemplate('gear', GearPreview);
-CMS.registerPreviewTemplate('rentals', RentalPreview);
-CMS.registerPreviewTemplate('crew', CrewPreview);
+CMS.registerPreviewTemplate('crew', makePersonPreview('Karta osoby — sekcja "Ekipa" i strona "Ekipa"'));
+CMS.registerPreviewTemplate('musicians', makePersonPreview('Karta muzyka — sekcja i strona "Muzycy Sesyjni"'));
 CMS.registerPreviewTemplate('stats', StatPreview);
+CMS.registerPreviewTemplate('gallery', GalleryAlbumPreview);
+CMS.registerPreviewTemplate('workCategories', WorkCategoryPreview);
 CMS.registerPreviewTemplate('portfolio', PortfolioPreview);
 CMS.registerPreviewTemplate('testimonials', TestimonialPreview);

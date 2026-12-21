@@ -1,17 +1,16 @@
-import { useState } from 'react';
 import { NavHeader } from '../components/navigation/NavHeader';
 import { Footer } from '../components/navigation/Footer';
 import { Button } from '../components/core/Button';
 import { Eyebrow } from '../components/core/Eyebrow';
 import { Tag } from '../components/core/Tag';
 import { RoomCard } from '../components/cards/RoomCard';
-import { RentCard } from '../components/cards/RentCard';
+import { MusiciansList } from '../components/cards/MusiciansList';
+import { PortfolioTile } from '../components/cards/PortfolioTile';
 import { CrewCard } from '../components/cards/CrewCard';
-import { site, rooms, gearGroups, rentals, crew, stats, portfolio, testimonials } from '../content';
-import { usePlayer } from '../context/PlayerContext';
+import { site, rooms, gearGroups, crew, stats, portfolio, testimonials } from '../content';
 import { useBreakpoint, pick } from '../hooks/useBreakpoint';
 
-const { home, gearPage, crewPage, bookingPage } = site;
+const { home, gearPage, crewPage, classicalPage, workPage, bookingPage } = site;
 
 export function Home() {
   const showTestimonials = home.showTestimonials !== false && testimonials.length > 0;
@@ -107,6 +106,21 @@ export function Home() {
         </div>
       )}
 
+      {classicalPage.visible !== false && (
+        <div style={{ padding: sectionPad(70, 70), borderTop: '1px solid var(--border)' }}>
+          <div style={{ marginBottom: 18 }}>
+            <Eyebrow>{classicalPage.eyebrow}</Eyebrow>
+          </div>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: pick({ sm: 24, md: 28, lg: 32 }, bp), margin: '0 0 20px', maxWidth: 820, letterSpacing: '-.01em' }}>
+            {classicalPage.title}
+          </h2>
+          <p style={{ fontSize: sm ? 15 : 16, lineHeight: 1.6, color: 'var(--text-secondary)', maxWidth: 760, margin: '0 0 30px' }}>
+            {(classicalPage.intro || '').split(/\n\s*\n/)[0]}
+          </p>
+          <Button variant="secondary" href="/classical">{classicalPage.teaserLabel}</Button>
+        </div>
+      )}
+
       {gearPage.visible !== false && (
         <div id="gear" style={{ padding: `0 ${padX}px ${pick({ sm: 54, md: 76, lg: 90 }, bp)}px` }}>
           <div style={{ marginBottom: sm ? 20 : 30 }}>
@@ -148,44 +162,16 @@ export function Home() {
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: pick({ sm: 24, md: 28, lg: 32 }, bp), margin: sm ? '0 0 20px' : '0 0 28px', maxWidth: sm ? 'none' : 760, letterSpacing: '-.01em' }}>
               {home.rentTitle}
             </h2>
-            {home.rentBody && (
-              <div style={{ maxWidth: 760, marginBottom: rentals.length ? (sm ? 28 : 44) : 0 }}>
-                {home.rentBody.split(/\n\s*\n/).filter(Boolean).map((text, i) => (
-                  <p key={i} style={{ fontSize: sm ? 15 : 16, lineHeight: 1.6, color: 'var(--text-secondary)', margin: i === 0 ? 0 : '16px 0 0' }}>
-                    {text}
-                  </p>
-                ))}
-              </div>
-            )}
-            {rentals.length > 0 && (
-              <div style={{ display: 'grid', gridTemplateColumns: `repeat(${pick({ sm: 1, md: 2, lg: 4 }, bp)},1fr)`, gap: 20 }}>
-                {rentals.map((r) => (
-                  <RentCard key={r.name} {...r} />
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {crewPage.visible !== false && (
-        <div id="crew" style={{ padding: sectionPad(90, 70) }}>
-          <div style={{ marginBottom: 18 }}>
-            <Eyebrow>{home.crewEyebrow}</Eyebrow>
-          </div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: pick({ sm: 24, md: 28, lg: 32 }, bp), margin: sm ? '0 0 28px' : '0 0 46px', letterSpacing: '-.01em' }}>
-            {home.crewTitle}
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(crew.length || 1, pick({ sm: 1, md: 3, lg: 4 }, bp))},1fr)`, gap: sm ? 32 : `40px ${pick({ md: 44, lg: 72 }, bp)}px` }}>
-            {crew.map((c) => (
-              <CrewCard key={c.name} {...c} />
-            ))}
+            <MusiciansList />
           </div>
         </div>
       )}
 
       {home.showWork !== false && (
-        <div id="work" style={{ padding: `0 ${padX}px ${pick({ sm: 54, md: 76, lg: 90 }, bp)}px` }}>
+        <div id="work" style={{ padding: sectionPad(80, 90) }}>
+          <div style={{ marginBottom: sm ? 20 : 30 }}>
+            <Eyebrow>{workPage.eyebrow}</Eyebrow>
+          </div>
           {stats.length > 0 && (
             <div
               style={
@@ -207,6 +193,27 @@ export function Home() {
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${pick({ sm: 2, md: 3, lg: 6 }, bp)},1fr)`, gap: 14 }}>
             {portfolio.map((p) => (
               <PortfolioTile key={p.caption} {...p} />
+            ))}
+          </div>
+          {workPage.teaserLabel && (
+            <div style={{ marginTop: sm ? 28 : 40 }}>
+              <Button variant="secondary" href="/work">{workPage.teaserLabel}</Button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {crewPage.visible !== false && (
+        <div id="crew" style={{ padding: sectionPad(90, 70) }}>
+          <div style={{ marginBottom: 18 }}>
+            <Eyebrow>{home.crewEyebrow}</Eyebrow>
+          </div>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: pick({ sm: 24, md: 28, lg: 32 }, bp), margin: sm ? '0 0 28px' : '0 0 46px', letterSpacing: '-.01em' }}>
+            {home.crewTitle}
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(crew.length || 1, pick({ sm: 1, md: 3, lg: 4 }, bp))},1fr)`, gap: sm ? 32 : `40px ${pick({ md: 44, lg: 72 }, bp)}px` }}>
+            {crew.map((c) => (
+              <CrewCard key={c.name} {...c} />
             ))}
           </div>
         </div>
@@ -249,99 +256,6 @@ export function Home() {
       )}
 
       <Footer />
-    </div>
-  );
-}
-
-function PortfolioTile({ bg, caption, photo, audioSrc }) {
-  const [hover, setHover] = useState(false);
-  const { track, playing, play } = usePlayer();
-  const isActive = track && track.caption === caption;
-  const isPlaying = isActive && playing;
-  const showOverlay = hover || isActive;
-
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={() => play({ bg, caption, photo, audioSrc })}
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        aria-label={(isPlaying ? 'Pauza: ' : 'Odtwórz: ') + caption}
-        style={{
-          all: 'unset',
-          display: 'block',
-          width: '100%',
-          position: 'relative',
-          aspectRatio: '1',
-          background: bg,
-          border: `1px solid ${isActive ? 'var(--accent)' : 'var(--border-soft)'}`,
-          marginBottom: 8,
-          cursor: 'pointer',
-          boxSizing: 'border-box',
-          overflow: 'hidden',
-        }}
-      >
-        {photo && (
-          <img
-            src={photo}
-            alt={caption}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: showOverlay ? 'none' : 'grayscale(1) contrast(1.05)',
-              transition: 'filter .2s ease',
-              display: 'block',
-            }}
-          />
-        )}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'rgba(11,11,12,.5)',
-            opacity: showOverlay ? 1 : 0,
-            transition: 'opacity .2s ease',
-          }}
-        >
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: '50%',
-              border: `1px solid ${isActive ? 'var(--accent)' : 'var(--cream)'}`,
-              background: isActive ? 'var(--accent)' : 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--cream)',
-            }}
-          >
-            {isPlaying ? (
-              <div style={{ display: 'flex', gap: 3 }}>
-                <div style={{ width: 3, height: 12, background: 'currentColor' }} />
-                <div style={{ width: 3, height: 12, background: 'currentColor' }} />
-              </div>
-            ) : (
-              <div
-                style={{
-                  width: 0,
-                  height: 0,
-                  borderTop: '7px solid transparent',
-                  borderBottom: '7px solid transparent',
-                  borderLeft: '11px solid currentColor',
-                  marginLeft: 3,
-                }}
-              />
-            )}
-          </div>
-        </div>
-      </button>
-      <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: isActive ? 'var(--accent)' : 'var(--text-tertiary)' }}>{caption}</div>
     </div>
   );
 }

@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/slowianskie-echa.jpg",
+  "name": "Duet Słowiańskie Echa",
+  "role": "Śpiew tradycyjny · Stanisław Mazurek i Małgorzata Kamczyc",
+  "bio": "Duet wokalny specjalizujący się w tradycyjnym białym śpiewie, archaicznych technikach wokalnych oraz autentycznym polskim folklorze.\n\nArtyści łączą wieloletnie badania nad źródłami ludowymi z potężną ekspresją sceniczną i warsztatową. W studiu nagrań oferują unikalną paletę surowych, organicznych barw – od przejmujących, solowych lamentów, po monumentalne konstrukcje. Ich emisja charakteryzuje się naturalną nośnością, silnym rezonansem oraz gęstymi alikwotami i współbrzmieniami, które są nieosiągalne w klasycznym czy rozrywkowym śpiewie.",
+  "sections": [
+    {
+      "heading": "Specjalizacja wokalna i repertuar",
+      "items": [
+        "Technika wokalna: tradycyjny śpiew biały (głos naturalny / otwarty), wielogłosowe harmonie, naturalne alikwoty oraz archaiczne zaśpiewy.",
+        "Repertuar: przejmujące melodie ludowe, pieśni obrzędowe, kołysanki, lamenty oraz repertuar góralski i słowiański z różnych regionów Polski.",
+        "Wielowarstwowość: możliwość nagrania rozbudowanych sekcji wokalnych, tworzących efekt potężnego, archaicznego chóru."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Rejestracja partii solowych, duetowych oraz wielowarstwowych chórów o głębokim, organicznym brzmieniu.",
+        "Tworzenie ścieżek wokalnych i unikalnych tekstur (sound design) na potrzeby muzyki filmowej, animacji, gier wideo, trailerów oraz słuchowisk.",
+        "Współpraca przy produkcjach muzycznych z pogranicza folku, world music, muzyki elektronicznej, ambientu oraz metalu.",
+        "Wsparcie merytoryczne i dobór autentycznych tekstów oraz melodii tradycyjnych dopasowanych do klimatu konkretnej produkcji."
+      ]
+    }
+  ]
+}

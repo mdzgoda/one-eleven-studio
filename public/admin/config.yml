@@ -34,17 +34,18 @@ collections:
               - { label: 'Eyebrow — sale', name: roomsEyebrow, widget: string }
               - { label: 'Tytuł — sale', name: roomsTitle, widget: string }
               - { label: 'Eyebrow — sprzęt', name: gearEyebrow, widget: string }
-              - { label: 'Eyebrow — muzyk sesyjny', name: rentEyebrow, widget: string }
-              - { label: 'Tytuł — muzyk sesyjny', name: rentTitle, widget: text }
-              - { label: 'Tekst — muzyk sesyjny', name: rentBody, widget: text, required: false, hint: 'Akapity oddziel pustą linią' }
+              - { label: 'Eyebrow — muzycy sesyjni', name: rentEyebrow, widget: string }
+              - { label: 'Tytuł — muzycy sesyjni', name: rentTitle, widget: text }
+              - { label: 'Tekst — muzycy sesyjni', name: rentBody, widget: text, required: false, hint: 'Akapity oddziel pustą linią' }
+              - { label: 'Przycisk — muzycy sesyjni', name: rentButtonLabel, widget: string, required: false, hint: 'Przycisk pod listą muzyków, prowadzi do formularza rezerwacji' }
               - { label: 'Eyebrow — ekipa', name: crewEyebrow, widget: string }
               - { label: 'Tytuł — ekipa', name: crewTitle, widget: string }
               - { label: 'Eyebrow — opinie', name: testimonialsEyebrow, widget: string }
               - { label: 'Tytuł CTA', name: ctaTitle, widget: string }
               - { label: 'Etykieta przycisku CTA', name: ctaButtonLabel, widget: string }
-              - { label: 'Pokaż sekcję: Sale', name: showRooms, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć całą sekcję "Sale" na stronie głównej' }
-              - { label: 'Pokaż sekcję: Muzyk sesyjny', name: showRentals, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć całą sekcję "Muzyk Sesyjny & Instrument"' }
-              - { label: 'Pokaż sekcję: Prace', name: showWork, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć statystyki i siatkę portfolio' }
+              - { label: 'Pokaż: Sale', name: showRooms, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć link "Sale" w menu, sekcję na stronie głównej i całą stronę /rooms' }
+              - { label: 'Pokaż: Muzycy sesyjni', name: showRentals, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć link "Muzycy Sesyjni" w menu, sekcję na stronie głównej i całą stronę /musicians' }
+              - { label: 'Pokaż: Realizacje', name: showWork, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć link "Realizacje" w menu, statystyki i portfolio na stronie głównej oraz całą stronę /work' }
               - { label: 'Pokaż sekcję: Opinie', name: showTestimonials, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć sekcję "W Ich Słowach"' }
           - label: Strona sprzętu
             name: gearPage
@@ -54,6 +55,47 @@ collections:
               - { label: Eyebrow, name: eyebrow, widget: string, hint: 'Mały napis nad tytułem na górze strony /gear' }
               - { label: Tytuł, name: title, widget: string }
               - { label: Podtytuł, name: subtitle, widget: text }
+          - label: Strona Klasyka
+            name: classicalPage
+            widget: object
+            fields:
+              - { label: 'Pokaż stronę /classical', name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć link w menu, sekcję na stronie głównej i całą stronę /classical (bezpośrednie wejście przekieruje na stronę główną)' }
+              - { label: Eyebrow, name: eyebrow, widget: string, hint: 'Mały napis nad tytułem — nazwa zakładki w menu jest stała ("Klasyka")' }
+              - { label: Tytuł, name: title, widget: text }
+              - { label: Wstęp, name: intro, widget: text, hint: 'Akapity oddziel pustą linią. Pierwszy akapit pokazuje się też na stronie głównej.' }
+              - label: 'Zdjęcia sali'
+                name: photos
+                widget: list
+                required: false
+                hint: 'Opcjonalne — 2–3 szerokie zdjęcia pustej sali widowiskowej. Bez zdjęć sekcja się nie wyświetla.'
+                field: { label: Zdjęcie, name: photo, widget: image }
+              - { label: 'Nagłówek — przestrzeń', name: spaceHeading, widget: string }
+              - { label: 'Wstęp — przestrzeń', name: spaceIntro, widget: text, required: false }
+              - label: 'Przestrzeń — punkty'
+                name: spaceItems
+                widget: list
+                required: false
+                fields:
+                  - { label: Tytuł, name: title, widget: string }
+                  - { label: Opis, name: text, widget: text }
+              - { label: 'Nagłówek — dla kogo', name: audienceHeading, widget: string }
+              - label: 'Dla kogo — punkty'
+                name: audienceItems
+                widget: list
+                required: false
+                fields:
+                  - { label: Tytuł, name: title, widget: string }
+                  - { label: Opis, name: text, widget: text }
+              - { label: 'Nagłówek — dlaczego my', name: whyHeading, widget: string }
+              - label: 'Dlaczego my — punkty'
+                name: whyItems
+                widget: list
+                required: false
+                fields:
+                  - { label: Tytuł, name: title, widget: string }
+                  - { label: Opis, name: text, widget: text }
+              - { label: 'Przycisk na dole strony', name: ctaLabel, widget: string, hint: 'Prowadzi do formularza z wybraną opcją "Muzyka Klasyczna"' }
+              - { label: 'Przycisk na stronie głównej', name: teaserLabel, widget: string }
           - label: Strona ekipy
             name: crewPage
             widget: object
@@ -61,6 +103,21 @@ collections:
               - { label: 'Pokaż stronę /crew', name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć link w menu, sekcję na stronie głównej i całą stronę /crew (bezpośrednie wejście przekieruje na stronę główną)' }
               - { label: Eyebrow, name: eyebrow, widget: string, hint: 'Mały napis nad tytułem na górze strony /crew' }
               - { label: Tytuł, name: title, widget: string }
+          - label: Strona Realizacje
+            name: workPage
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Tytuł, name: title, widget: string, hint: 'Strona z samymi nagraniami audio: na górze odtwarzacz, niżej nagrania pogrupowane w kategorie. Pokazuje się, gdy włączone jest "Pokaż: Realizacje". Zdjęcia są na osobnej stronie Galeria.' }
+              - { label: 'Nagłówek — pozostałe nagrania', name: otherHeading, widget: string, hint: 'Nagrania bez wybranej kategorii trafiają pod ten nagłówek' }
+              - { label: 'Przycisk na stronie głównej', name: teaserLabel, widget: string, required: false, hint: 'Pod siatką okładek na stronie głównej, prowadzi do strony Realizacje' }
+          - label: Strona Galeria
+            name: galleryPage
+            widget: object
+            fields:
+              - { label: 'Pokaż stronę /gallery', name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć link "Galeria" w menu i całą stronę /gallery (bezpośrednie wejście przekieruje na stronę główną)' }
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Tytuł, name: title, widget: string, hint: 'Strona z samymi zdjęciami, pogrupowanymi w albumy. Nagrania audio są na stronie Realizacje.' }
           - label: Strona rezerwacji
             name: bookingPage
             widget: object
@@ -70,6 +127,12 @@ collections:
               - { label: Tytuł, name: title, widget: string }
               - { label: Podtytuł, name: subtitle, widget: text }
               - { label: 'Tekst podziękowania', name: thankYou, widget: text, hint: 'Pokazywany zamiast formularza po jego wysłaniu' }
+              - label: 'Rodzaje sesji'
+                name: sessionTypes
+                widget: list
+                required: false
+                hint: 'Opcje listy "Czego dotyczy sesja?" w formularzu. Przyciski na stronach Klasyka i Muzycy wybierają opcje "Muzyka Klasyczna" i "Muzyk sesyjny" — nie zmieniaj ich nazw.'
+                field: { label: Opcja, name: type, widget: string }
           - label: Stopka
             name: footer
             widget: object
@@ -122,17 +185,30 @@ collections:
         widget: list
         field: { label: Pozycja, name: item, widget: string }
 
-  - name: rentals
-    label: 'Muzyk sesyjny — karty (opcjonalne)'
-    folder: content/rentals
+  - name: musicians
+    label: 'Muzycy sesyjni'
+    folder: content/musicians
     create: true
     slug: '{{fields.name}}'
     extension: json
     format: json
     fields:
-      - { label: Widoczne, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć tę pozycję wypożyczenia bez usuwania jej treści' }
-      - { label: Nazwa, name: name, widget: string }
-      - { label: Opis, name: description, widget: text }
+      - { label: Widoczny, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć tego muzyka bez usuwania jego danych' }
+      - { label: Zdjęcie, name: photoSrc, widget: image, required: false, hint: 'Opcjonalne — wyświetlane czarno-białe (na zwykłej karcie przycięte do kwadratu, na pełnym profilu w całości). Bez zdjęcia karta pokazuje się bez zdjęcia.' }
+      - { label: 'Imię i nazwisko', name: name, widget: string }
+      - { label: Instrument, name: role, widget: string, hint: 'np. Saksofon, Akordeon' }
+      - { label: Opis, name: bio, widget: text, required: false, hint: 'Opcjonalne — 2–3 zdania. Akapity oddziel pustą linią.' }
+      - label: 'Sekcje z listami'
+        name: sections
+        widget: list
+        required: false
+        hint: 'Opcjonalne — np. "Instrumentarium sesyjne" i "Zakres współpracy studyjnej". Muzyk z sekcjami dostaje pełny profil (większe zdjęcie obok tekstu), bez sekcji — zwykłą kartę. Pozycje w formie "Nazwa: opis" mają pogrubioną nazwę.'
+        fields:
+          - { label: Nagłówek, name: heading, widget: string }
+          - label: Pozycje
+            name: items
+            widget: list
+            field: { label: Pozycja, name: item, widget: text }
 
   - name: crew
     label: Ekipa
@@ -153,6 +229,17 @@ collections:
         required: false
         hint: 'Opcjonalne — wyświetlane pod bio jako "Wybrane nagrody i wyróżnienia"'
         field: { label: Pozycja, name: award, widget: string }
+      - label: 'Sekcje z listami'
+        name: sections
+        widget: list
+        required: false
+        hint: 'Opcjonalne — np. "Specjalizacja i zakres współpracy". Pozycje w formie "Nazwa: opis" mają wyróżnioną nazwę.'
+        fields:
+          - { label: Nagłówek, name: heading, widget: string }
+          - label: Pozycje
+            name: items
+            widget: list
+            field: { label: Pozycja, name: item, widget: text }
 
   - name: stats
     label: Statystyki
@@ -166,8 +253,40 @@ collections:
       - { label: Wartość, name: value, widget: string }
       - { label: Etykieta, name: label, widget: string }
 
+  - name: gallery
+    label: 'Galeria — albumy ze zdjęciami'
+    folder: content/gallery
+    create: true
+    slug: '{{fields.name}}'
+    extension: json
+    format: json
+    fields:
+      - { label: Widoczny, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć cały album bez usuwania zdjęć. Album bez zdjęć sam się nie wyświetla.' }
+      - { label: Nazwa, name: name, widget: string, hint: 'np. Muzyka dawna' }
+      - { label: Wstęp, name: intro, widget: text, required: false, hint: 'Opcjonalny krótki opis pod nagłówkiem albumu' }
+      - label: Zdjęcia
+        name: photos
+        widget: list
+        required: false
+        hint: 'Zdjęcia wyświetlają się w kolejności listy i otwierają się w powiększeniu po kliknięciu'
+        fields:
+          - { label: Zdjęcie, name: photo, widget: image }
+          - { label: Podpis, name: caption, widget: string, required: false, hint: 'Opcjonalny — pokazywany w powiększeniu' }
+
+  - name: workCategories
+    label: 'Realizacje — kategorie nagrań'
+    folder: content/work-categories
+    create: true
+    slug: '{{fields.name}}'
+    extension: json
+    format: json
+    fields:
+      - { label: Widoczna, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć całą kategorię nagrań bez usuwania treści. Kategoria bez nagrań sama się nie wyświetla.' }
+      - { label: Nazwa, name: name, widget: string, hint: 'np. Muzyka dawna. Po tej nazwie nagrania są przypisywane do kategorii — po jej zmianie wybierz kategorię ponownie w nagraniach.' }
+      - { label: Wstęp, name: intro, widget: text, required: false, hint: 'Opcjonalny krótki opis pod nagłówkiem kategorii' }
+
   - name: portfolio
-    label: Portfolio
+    label: 'Realizacje — nagrania audio'
     folder: content/portfolio
     create: true
     slug: '{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}'
@@ -175,7 +294,8 @@ collections:
     format: json
     fields:
       - { label: Widoczny, name: visible, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć ten kafelek bez usuwania jego treści' }
-      - { label: Zdjęcie, name: photo, widget: image, required: false, hint: 'Opcjonalne — jeśli dodane, zastępuje kolorowy kafelek czarno-białym zdjęciem' }
+      - { label: Kategoria, name: category, widget: relation, collection: workCategories, search_fields: [name], value_field: name, display_fields: [name], required: false, hint: 'Do której kategorii na stronie Realizacje należy nagranie. Bez kategorii trafia do "pozostałych".' }
+      - { label: Zdjęcie, name: photo, widget: image, required: false, hint: 'Opcjonalne — okładka nagrania, jeśli dodana, zastępuje kolorowy kafelek czarno-białym zdjęciem' }
       - { label: 'Kolor tła', name: bg, widget: color, hint: 'Używany jako kafelek, gdy nie dodano zdjęcia' }
       - { label: Podpis, name: caption, widget: string }
       - { label: 'Plik audio', name: audioSrc, widget: file, required: false, hint: 'Opcjonalne — mp3/wav odtwarzane po kliknięciu kafelka. Bez pliku odtwarzanie jest symulowane (pasek postępu bez dźwięku).' }

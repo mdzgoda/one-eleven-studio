@@ -1,0 +1,27 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/stanislaw-mazurek.jpg",
+  "name": "Stanisław Mazurek",
+  "role": "Instrumenty średniowieczne i dawne · śpiew tradycyjny",
+  "bio": "Muzyk sesyjny, multiinstrumentalista, śpiewak tradycyjny oraz uznany rekonstruktor i budowniczy instrumentów dawnych (założyciel szczecińskiej pracowni Ditonus).\n\nSpecjalizuje się w unikalnych, historycznych i etnicznych barwach dźwiękowych – od wczesnego średniowiecza i muzyki Słowian, po brzmienia renesansowe, barokowe oraz ludowe. Jako muzyk studyjny wnosi do nagrań autentyczne, niepowtarzalne brzmienia niedostępne w standardowych bibliotekach sampli, bazując na własnoręcznie budowanych i precyzyjnie zrekonstruowanych instrumentach.",
+  "sections": [
+    {
+      "heading": "Instrumentarium sesyjne",
+      "items": [
+        "Smyczkowe: gęśle (gdańskie, opolskie), średniowieczna nyckelharfa z Wolina, XIII-wieczna lira z Trzebnicy, fidel, rebek, suka biłgorajska.",
+        "Szarpane: lutnie, harfy historyczne, cytry.",
+        "Dęte: szałamaje, ligawki, rogi, piszczałki i flety pasterskie.",
+        "Wokal: śpiew tradycyjny (śpiew biały / głos naturalny), archaiczne pieśni słowiańskie i ludowe."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Nagrywanie pojedynczych ścieżek solowych, partii ambientowych oraz wielowarstwowych sekcji instrumentów historycznych i folkowych.",
+        "Tworzenie unikalnych tekstur dźwiękowych (sound design) na potrzeby muzyki filmowej, gier wideo, słuchowisk, reklam oraz produkcji folk-metalowych i world music.",
+        "Rejestracja autentycznych wokali tradycyjnych (partie solowe, zaśpiewy, tła wokalne).",
+        "Konsultacje merytoryczne w zakresie brzmień historycznych, dawnej skali muzycznej oraz doboru instrumentarium do epoki."
+      ]
+    }
+  ]
+}

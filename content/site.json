@@ -12,10 +12,11 @@
     "secondaryButtonLabel": "Zobacz sprzęt",
     "roomsEyebrow": "Sale",
     "roomsTitle": "Trzy sale. Jedna filozofia.",
-    "gearEyebrow": "Magazyn Sprzętu",
-    "rentEyebrow": "Muzyk Sesyjny & Instrument",
+    "gearEyebrow": "Sprzęt",
+    "rentEyebrow": "Muzycy Sesyjni",
     "rentTitle": "Ludzie z pasją, unikalne brzmienia",
-    "rentBody": "One Eleven Studio to nie tylko przestrzeń do nagrań i produkcji – to także miejsce spotkań wyjątkowych osobowości muzycznych. Chcemy wspierać artystów i instrumentalistów, dając im przestrzeń do zaprezentowania swoich umiejętności, autorskich kompozycji i unikalnego warsztatu.\n\nPromujemy ludzi, dla których muzyka jest żywą pasją. W naszym studiu możesz poznać nietuzinkowych twórców oraz skorzystać z ich talentu jako muzyków sesyjnych.\n\nSzukasz niepowtarzalnego brzmienia do swojego projektu?\n\nOferujemy dostęp do artystów pracujących z wyjątkowym instrumentarium – od utalentowanych wokalistów, przez klasycznych wirtuozów, po pasjonatów takich jak Stanisław Mazur, który zajmuje się rekonstrukcją dawnych instrumentów i przywraca do życia ich niezwykłe, historyczne brzmienie.\n\nJeśli potrzebujesz żywego, unikalnego instrumentu w swoim utworze (niezależnie od tego, czy są to 400-letnie skrzypce, dawne instrumenty strunowe czy unikalny głos), u nas znajdziesz odpowiednią osobę i przestrzeń do wspólnego tworzenia.",
+    "rentBody": "One Eleven Studio to nie tylko przestrzeń do nagrań i produkcji – to także miejsce spotkań wyjątkowych osobowości muzycznych. Chcemy wspierać artystów i instrumentalistów, dając im przestrzeń do zaprezentowania swoich umiejętności, autorskich kompozycji i unikalnego warsztatu.\n\nPromujemy ludzi, dla których muzyka jest żywą pasją. W naszym studiu możesz poznać nietuzinkowych twórców oraz skorzystać z ich talentu jako muzyków sesyjnych.\n\nSzukasz niepowtarzalnego brzmienia do swojego projektu?\n\nOferujemy dostęp do artystów pracujących z wyjątkowym instrumentarium – od utalentowanych wokalistów, przez klasycznych wirtuozów, po pasjonatów takich jak Stanisław Mazurek, który zajmuje się rekonstrukcją dawnych instrumentów i przywraca do życia ich niezwykłe, historyczne brzmienie.\n\nJeśli potrzebujesz żywego, unikalnego instrumentu w swoim utworze (niezależnie od tego, czy są to 400-letnie skrzypce, dawne instrumenty strunowe czy unikalny głos), u nas znajdziesz odpowiednią osobę i przestrzeń do wspólnego tworzenia.",
+    "rentButtonLabel": "Zapytaj o nagranie z muzykiem sesyjnym",
     "crewEyebrow": "Ekipa",
     "crewTitle": "Tworzona przez ludzi, nie presety.",
     "testimonialsEyebrow": "W Ich Słowach",
@@ -28,21 +29,95 @@
   },
   "gearPage": {
     "visible": true,
-    "eyebrow": "Magazyn Sprzętu",
+    "eyebrow": "Sprzęt",
     "title": "Cały sprzęt, jedna lista.",
     "subtitle": "Czterdzieści lat vintage'owego i nowoczesnego sprzętu — dostępne z każdą sesją."
+  },
+  "classicalPage": {
+    "visible": true,
+    "eyebrow": "Klasyka",
+    "title": "Przestrzeń koncertowa, naturalna akustyka i bezkompromisowa rejestracja",
+    "intro": "Muzyka klasyczna, kameralna i dawna potrzebuje przestrzeni, w której każdy dźwięk może w pełni wybrzmieć. Tutaj brzmienia nie buduje się w postprodukcji – rodzi się ono w żywej relacji instrumentu z akustyką sali. Dlatego dla projektów klasycznych wychodzimy poza mury standardowego studia.\n\nNagrania realizujemy w sali widowiskowej SCK Nowa Dekadencja w Szczecinie (zaledwie 7 minut drogi od naszego studia) – przestrzeni stworzonej z myślą o naturalnym oddechu dźwięku, głębi i szlachetnym pogłosie.",
+    "photos": [],
+    "spaceHeading": "Przestrzeń do nagrań: Sala Widowiskowa (Nowa Dekadencja)",
+    "spaceIntro": "Idealne warunki dla solistów, duetów, kwartetów smyczkowych, zespołów muzyki dawnej oraz orkiestr kameralnych:",
+    "spaceItems": [
+      {
+        "title": "Imponująca kubatura",
+        "text": "Sala o wymiarach 12,5 m × 25 m z dużą wysokością oraz balkonem, zapewniająca naturalną, koncertową akustykę i pogłos."
+      },
+      {
+        "title": "Duża scena",
+        "text": "125 m² (12,5 m × 10 m) – swobodna przestrzeń pozwalająca na komfortowe rozstawienie składów kameralnych, fortepianu czy większych zespołów instrumentalnych."
+      },
+      {
+        "title": "Cisza i komfort pracy",
+        "text": "Zamknięta przestrzeń na czas sesji, pełne zaplecze i brak presji czasu znanej z sal filharmonicznych."
+      }
+    ],
+    "audienceHeading": "Dla kogo tworzymy?",
+    "audienceItems": [
+      {
+        "title": "Studenci i doktoranci uczelni muzycznych",
+        "text": "Profesjonalne nagrania audio i wideo na konkursy muzyczne (pre-eliminacje), stypendia, egzaminy dyplomowe i przewody doktorskie."
+      },
+      {
+        "title": "Zespoły kameralne, orkiestry i soliści",
+        "text": "Produkcja albumów płytowych, singli promocyjnych oraz materiału demo na najwyższym poziomie artystycznym."
+      },
+      {
+        "title": "Kompozytorzy i twórcy muzyki filmowej",
+        "text": "Rejestracja żywych sekcji smyczkowych, dętych i instrumentów historycznych z pełną synchronizacją do obrazu."
+      }
+    ],
+    "whyHeading": "Dlaczego warto nagrywać z nami?",
+    "whyItems": [
+      {
+        "title": "Rozumiemy partyturę i wykonawstwo",
+        "text": "Sesje prowadzi zespół realizatorów specjalizujących się w muzyce akustycznej i filmowej. Mówimy tym samym językiem, co muzycy – wiemy, na czym polega frazowanie, artykulacja, oddech i dobór odpowiedniego ujęcia (take'u)."
+      },
+      {
+        "title": "Szlachetny tor nagraniowy",
+        "text": "Łączymy naturalną akustykę dużej sali z najwyższej klasy mikrofonami i precyzyjnym masteringiem, który oddaje pełną dynamikę nagrania od najcichszego pianissimo po fortissimo."
+      },
+      {
+        "title": "Kompleksowa realizacja (Audio + Wideo)",
+        "text": "Na życzenie realizujemy jednocześnie wielokamerową rejestrację obrazu w wysokiej rozdzielczości, niezbędną dziś przy aplikacjach konkursowych i promocji w sieci."
+      }
+    ],
+    "ctaLabel": "Zapytaj o termin i wycenę sesji klasycznej",
+    "teaserLabel": "Poznaj ofertę klasyczną"
   },
   "crewPage": {
     "visible": true,
     "eyebrow": "Ekipa",
     "title": "Tworzona przez ludzi, nie presety."
   },
+  "workPage": {
+    "eyebrow": "Realizacje",
+    "title": "Najpierw posłuchaj.",
+    "otherHeading": "Pozostałe realizacje",
+    "teaserLabel": "Zobacz wszystkie realizacje"
+  },
+  "galleryPage": {
+    "visible": true,
+    "eyebrow": "Zdjęcia",
+    "title": "Galeria."
+  },
   "bookingPage": {
     "visible": true,
-    "eyebrow": "Rezerwacja",
+    "eyebrow": "Rezerwacja / Kontakt",
     "title": "Umów sesję.",
     "subtitle": "Podaj kilka szczegółów o sesji, a odezwiemy się w ciągu 24 godzin z dostępnością i wyceną.",
-    "thankYou": "Dziękujemy! Otrzymaliśmy Twoje zapytanie i odezwiemy się w ciągu 24 godzin."
+    "thankYou": "Dziękujemy! Otrzymaliśmy Twoje zapytanie i odezwiemy się w ciągu 24 godzin.",
+    "sessionTypes": [
+      "Nagranie zespołu",
+      "Wokal & Overdub",
+      "Miks i Mastering",
+      "Scoring",
+      "Muzyka Klasyczna",
+      "Muzyk sesyjny"
+    ]
   },
   "footer": {
     "tagline": "Działające studio dla zespołów, ścieżek dźwiękowych i sprzętu, który nagrywa dobre podejście za pierwszym razem.",
@@ -52,7 +127,7 @@
     "hours": "",
     "bookingHeading": "Rezerwacja",
     "email": "woronowicz.kamil@gmail.com",
-    "phone": "533 230 300",
+    "phone": "+48 533 230 300",
     "followHeading": "Obserwuj",
     "socialLinks": [
       {

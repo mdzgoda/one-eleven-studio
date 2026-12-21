@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import { NavHeader } from '../components/navigation/NavHeader';
 import { Footer } from '../components/navigation/Footer';
 import { Eyebrow } from '../components/core/Eyebrow';
@@ -12,10 +12,10 @@ const { bookingPage, footer } = site;
 
 const encode = (data) => new URLSearchParams(data).toString();
 
-function Field({ label, name, type = 'text', multiline, placeholder, value, onChange, onBlur, required, error, autoComplete }) {
+function Field({ label, name, type = 'text', multiline, options, placeholder, value, onChange, onBlur, required, error, autoComplete }) {
   const [focus, setFocus] = useState(false);
   const errorId = `${name}-error`;
-  const Control = multiline ? 'textarea' : 'input';
+  const Control = options ? 'select' : multiline ? 'textarea' : 'input';
   return (
     <label style={{ display: 'block', marginBottom: 24 }}>
       <div style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 8 }}>
@@ -33,7 +33,7 @@ function Field({ label, name, type = 'text', multiline, placeholder, value, onCh
       </div>
       <Control
         name={name}
-        type={multiline ? undefined : type}
+        type={multiline || options ? undefined : type}
         rows={multiline ? 5 : undefined}
         autoComplete={autoComplete}
         placeholder={placeholder}
@@ -59,8 +59,27 @@ function Field({ label, name, type = 'text', multiline, placeholder, value, onCh
           transition: 'border-color .15s ease',
           resize: multiline ? 'vertical' : undefined,
           display: 'block',
+          ...(options && {
+            appearance: 'none',
+            cursor: 'pointer',
+            paddingRight: 44,
+            color: value ? 'var(--text-primary)' : 'var(--text-quiet)',
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5'/%3E%3C/svg%3E\")",
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'right 16px center',
+          }),
         }}
-      />
+      >
+        {options && (
+          <>
+            <option value="" style={{ color: 'initial' }}>{placeholder}</option>
+            {options.map((o) => (
+              <option key={o} value={o} style={{ color: 'initial' }}>{o}</option>
+            ))}
+          </>
+        )}
+      </Control>
       {error && (
         <div id={errorId} role="alert" style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--accent)', marginTop: 8 }}>
           {error}
@@ -70,7 +89,7 @@ function Field({ label, name, type = 'text', multiline, placeholder, value, onCh
   );
 }
 
-const initialForm = { name: '', email: '', room: '', date: '', message: '' };
+const initialForm = { name: '', email: '', sessionType: '', room: '', date: '', message: '' };
 
 const validate = (f) => {
   const errors = {};
@@ -82,7 +101,11 @@ const validate = (f) => {
 };
 
 export function Booking() {
-  const [form, setForm] = useState(initialForm);
+  const sessionTypes = bookingPage.sessionTypes || [];
+  // Links such as /book?sesja=Muzyka%20Klasyczna preselect the session type
+  const [params] = useSearchParams();
+  const preset = params.get('sesja');
+  const [form, setForm] = useState(() => ({ ...initialForm, sessionType: sessionTypes.includes(preset) ? preset : '' }));
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
@@ -182,6 +205,9 @@ export function Booking() {
               <form name="booking" ref={formRef} noValidate onSubmit={handleSubmit}>
                 <Field name="name" label="Imię i nazwisko" required autoComplete="name" placeholder="Jan Kowalski" value={form.name} onChange={update('name')} onBlur={touch('name')} error={showError('name')} />
                 <Field name="email" type="email" label="E-mail" required autoComplete="email" placeholder="jan@zespol.com" value={form.email} onChange={update('email')} onBlur={touch('email')} error={showError('email')} />
+                {sessionTypes.length > 0 && (
+                  <Field name="sessionType" label="Czego dotyczy sesja?" options={sessionTypes} placeholder="Wybierz rodzaj sesji" value={form.sessionType} onChange={update('sessionType')} />
+                )}
                 <Field name="room" label="Sala" placeholder="Sala Live / Studio B / Scena do Scoringu" value={form.room} onChange={update('room')} />
                 <Field name="date" label="Preferowana data" placeholder="np. 14 sierpnia 2026" value={form.date} onChange={update('date')} />
                 <Field name="message" multiline required label="Wiadomość" placeholder="Opisz projekt: rodzaj nagrania, liczba osób, czego potrzebujesz" value={form.message} onChange={update('message')} onBlur={touch('message')} error={showError('message')} />

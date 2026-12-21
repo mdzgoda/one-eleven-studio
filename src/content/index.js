@@ -17,8 +17,8 @@ export const gearGroups = loadCollection(
   import.meta.glob('../../content/gear/*.json', { eager: true, import: 'default' })
 );
 
-export const rentals = loadCollection(
-  import.meta.glob('../../content/rentals/*.json', { eager: true, import: 'default' })
+export const musicians = loadCollection(
+  import.meta.glob('../../content/musicians/*.json', { eager: true, import: 'default' })
 );
 
 export const crew = loadCollection(
@@ -35,4 +35,12 @@ export const portfolio = loadCollection(
 
 export const testimonials = loadCollection(
   import.meta.glob('../../content/testimonials/*.json', { eager: true, import: 'default' })
+);
+
+export const workCategories = loadCollection(
+  import.meta.glob('../../content/work-categories/*.json', { eager: true, import: 'default' })
+);
+
+export const galleries = loadCollection(
+  import.meta.glob('../../content/gallery/*.json', { eager: true, import: 'default' })
 );

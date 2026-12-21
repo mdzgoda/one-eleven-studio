@@ -1,25 +1,35 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { site } from '../../content';
 import { useIsMobile } from '../../hooks/useBreakpoint';
 
-const { branding, home, gearPage, crewPage, bookingPage } = site;
+const { branding, home, gearPage, crewPage, classicalPage, galleryPage, bookingPage } = site;
 
-function NavLink({ href, children, accent, onClick, big }) {
+function NavLink({ href, children, accent, current, onClick, big }) {
   const [hover, setHover] = useState(false);
+  const highlighted = hover || current;
   return (
     <Link
       to={href}
       onClick={onClick}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      aria-current={current ? 'page' : undefined}
       style={{
-        color: accent ? 'var(--accent)' : hover ? 'var(--accent)' : 'var(--text-primary)',
-        opacity: accent && hover ? 0.72 : 1,
+        color: accent ? (hover ? 'var(--surface)' : 'var(--accent)') : highlighted ? 'var(--accent)' : 'var(--text-primary)',
+        // the booking link is a bordered button so it stands out as the call to action
+        ...(accent && {
+          border: '1px solid var(--accent)',
+          background: hover ? 'var(--accent)' : 'transparent',
+          padding: big ? '12px 20px' : '9px 18px',
+          fontWeight: 600,
+          textAlign: 'center',
+        }),
+        whiteSpace: 'nowrap',
         fontFamily: 'var(--font-body)',
         fontSize: big ? 17 : 13,
         letterSpacing: '.03em',
-        transition: 'color .15s ease, opacity .15s ease',
+        transition: 'color .15s ease, background .15s ease',
       }}
     >
       {children}
@@ -44,7 +54,9 @@ function MenuIcon({ open }) {
 }
 
 export function NavHeader() {
-  const isMobile = useIsMobile(760);
+  // eight items need more room than the old four, so the menu collapses earlier
+  const isMobile = useIsMobile(1040);
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -52,10 +64,13 @@ export function NavHeader() {
   }, [isMobile]);
 
   const links = [
-    home.showRooms !== false && { href: '/#studio', label: 'Studio' },
+    home.showRooms !== false && { href: '/rooms', label: 'Sale' },
+    classicalPage.visible !== false && { href: '/classical', label: 'Klasyka' },
     gearPage.visible !== false && { href: '/gear', label: 'Sprzęt' },
+    home.showRentals !== false && { href: '/musicians', label: 'Muzycy Sesyjni' },
+    home.showWork !== false && { href: '/work', label: 'Realizacje' },
+    galleryPage.visible !== false && { href: '/gallery', label: 'Galeria' },
     crewPage.visible !== false && { href: '/crew', label: 'Ekipa' },
-    home.showWork !== false && { href: '/#work', label: 'Prace' },
   ].filter(Boolean);
 
   return (
@@ -66,6 +81,7 @@ export function NavHeader() {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: isMobile ? '18px 20px' : '26px 52px',
+          gap: 24,
         }}
       >
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -91,15 +107,15 @@ export function NavHeader() {
             <MenuIcon open={open} />
           </button>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
             {links.map((l) => (
-              <NavLink key={l.href} href={l.href}>
+              <NavLink key={l.href} href={l.href} current={pathname === l.href}>
                 {l.label}
               </NavLink>
             ))}
             {bookingPage.visible !== false && (
               <NavLink href="/book" accent>
-                Rezerwacja →
+                Rezerwacja
               </NavLink>
             )}
           </div>
@@ -110,7 +126,7 @@ export function NavHeader() {
         <div
           style={{
             overflow: 'hidden',
-            maxHeight: open ? 320 : 0,
+            maxHeight: open ? 520 : 0,
             transition: 'max-height .25s ease',
           }}
         >
@@ -124,13 +140,13 @@ export function NavHeader() {
             }}
           >
             {links.map((l) => (
-              <NavLink key={l.href} href={l.href} onClick={() => setOpen(false)} big>
+              <NavLink key={l.href} href={l.href} current={pathname === l.href} onClick={() => setOpen(false)} big>
                 {l.label}
               </NavLink>
             ))}
             {bookingPage.visible !== false && (
               <NavLink href="/book" onClick={() => setOpen(false)} accent big>
-                Rezerwacja →
+                Rezerwacja
               </NavLink>
             )}
           </div>
