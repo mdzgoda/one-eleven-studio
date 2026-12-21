@@ -162,7 +162,7 @@ export function Home() {
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: pick({ sm: 24, md: 28, lg: 32 }, bp), margin: sm ? '0 0 20px' : '0 0 28px', maxWidth: sm ? 'none' : 760, letterSpacing: '-.01em' }}>
               {home.rentTitle}
             </h2>
-            <MusiciansList />
+            <MusiciansList compact />
           </div>
         </div>
       )}

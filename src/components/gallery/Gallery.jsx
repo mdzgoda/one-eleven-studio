@@ -83,14 +83,14 @@ function Lightbox({ photos, index, onClose, onChange }) {
 
 // Photos keep their own proportions (portrait and landscape mix freely), and
 // clicking one opens it full-size.
-export function Gallery({ photos, label }) {
+export function Gallery({ photos, label, columns = { sm: 2, md: 3, lg: 4 } }) {
   const bp = useBreakpoint();
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
 
   return (
     <>
-      <div style={{ columnCount: pick({ sm: 2, md: 3, lg: 4 }, bp), columnGap: 14 }}>
+      <div style={{ columnCount: pick(columns, bp), columnGap: 14 }}>
         {photos.map((p, i) => (
           <button
             key={p.photo}

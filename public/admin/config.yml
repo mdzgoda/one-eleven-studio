@@ -38,6 +38,7 @@ collections:
               - { label: 'Tytuł — muzycy sesyjni', name: rentTitle, widget: text }
               - { label: 'Tekst — muzycy sesyjni', name: rentBody, widget: text, required: false, hint: 'Akapity oddziel pustą linią' }
               - { label: 'Przycisk — muzycy sesyjni', name: rentButtonLabel, widget: string, required: false, hint: 'Przycisk pod listą muzyków, prowadzi do formularza rezerwacji' }
+              - { label: 'Przycisk do pełnej strony muzyków', name: musiciansLinkLabel, widget: string, required: false, hint: 'Na stronie głównej, pod kartami muzyków — prowadzi do strony Muzycy Sesyjni z pełnymi profilami' }
               - { label: 'Eyebrow — ekipa', name: crewEyebrow, widget: string }
               - { label: 'Tytuł — ekipa', name: crewTitle, widget: string }
               - { label: 'Eyebrow — opinie', name: testimonialsEyebrow, widget: string }
@@ -202,6 +203,15 @@ collections:
             name: items
             widget: list
             field: { label: Pozycja, name: item, widget: text }
+      - { label: 'Nagłówek zdjęć', name: photosHeading, widget: string, required: false, hint: 'Opcjonalny — nad galerią zdjęć w pełnym profilu, np. "Instrumenty"' }
+      - label: Zdjęcia
+        name: photos
+        widget: list
+        required: false
+        hint: 'Opcjonalna galeria w pełnym profilu (działa tylko dla muzyków z "Sekcjami z listami") — np. zdjęcia instrumentów. Otwierają się w powiększeniu po kliknięciu.'
+        fields:
+          - { label: Zdjęcie, name: photo, widget: image }
+          - { label: Podpis, name: caption, widget: string, required: false, hint: 'Opcjonalny — pokazywany w powiększeniu' }
 
   - name: crew
     label: Ekipa

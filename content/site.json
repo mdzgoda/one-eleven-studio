@@ -17,6 +17,7 @@
     "rentTitle": "Ludzie z pasją, unikalne brzmienia",
     "rentBody": "One Eleven Studio to nie tylko przestrzeń do nagrań i produkcji – to także miejsce spotkań wyjątkowych osobowości muzycznych. Chcemy wspierać artystów i instrumentalistów, dając im przestrzeń do zaprezentowania swoich umiejętności, autorskich kompozycji i unikalnego warsztatu.\n\nPromujemy ludzi, dla których muzyka jest żywą pasją. W naszym studiu możesz poznać nietuzinkowych twórców oraz skorzystać z ich talentu jako muzyków sesyjnych.\n\nSzukasz niepowtarzalnego brzmienia do swojego projektu?\n\nOferujemy dostęp do artystów pracujących z wyjątkowym instrumentarium – od utalentowanych wokalistów, przez klasycznych wirtuozów, po pasjonatów takich jak Stanisław Mazurek, który zajmuje się rekonstrukcją dawnych instrumentów i przywraca do życia ich niezwykłe, historyczne brzmienie.\n\nJeśli potrzebujesz żywego, unikalnego instrumentu w swoim utworze (niezależnie od tego, czy są to 400-letnie skrzypce, dawne instrumenty strunowe czy unikalny głos), u nas znajdziesz odpowiednią osobę i przestrzeń do wspólnego tworzenia.",
     "rentButtonLabel": "Zapytaj o nagranie z muzykiem sesyjnym",
+    "musiciansLinkLabel": "Poznaj muzyków",
     "crewEyebrow": "Ekipa",
     "crewTitle": "Tworzona przez ludzi, nie presety.",
     "testimonialsEyebrow": "W Ich Słowach",
@@ -38,7 +39,10 @@
     "eyebrow": "Klasyka",
     "title": "Przestrzeń koncertowa, naturalna akustyka i bezkompromisowa rejestracja",
     "intro": "Muzyka klasyczna, kameralna i dawna potrzebuje przestrzeni, w której każdy dźwięk może w pełni wybrzmieć. Tutaj brzmienia nie buduje się w postprodukcji – rodzi się ono w żywej relacji instrumentu z akustyką sali. Dlatego dla projektów klasycznych wychodzimy poza mury standardowego studia.\n\nNagrania realizujemy w sali widowiskowej SCK Nowa Dekadencja w Szczecinie (zaledwie 7 minut drogi od naszego studia) – przestrzeni stworzonej z myślą o naturalnym oddechu dźwięku, głębi i szlachetnym pogłosie.",
-    "photos": [],
+    "photos": [
+      "/uploads/nowa-dekadencja-sala-01.jpg",
+      "/uploads/nowa-dekadencja-sala-02.jpg"
+    ],
     "spaceHeading": "Przestrzeń do nagrań: Sala Widowiskowa (Nowa Dekadencja)",
     "spaceIntro": "Idealne warunki dla solistów, duetów, kwartetów smyczkowych, zespołów muzyki dawnej oraz orkiestr kameralnych:",
     "spaceItems": [

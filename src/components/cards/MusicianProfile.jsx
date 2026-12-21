@@ -1,4 +1,5 @@
 import { CornerMark } from './CrewCard';
+import { Gallery } from '../gallery/Gallery';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 // "Label: text" items get the label in bold
@@ -19,7 +20,7 @@ function Item({ text }) {
 
 // Full profile for a session musician with a longer description — photo on the
 // left (uncropped), text and lists on the right.
-export function MusicianProfile({ name, role, bio, photoSrc, sections }) {
+export function MusicianProfile({ name, role, bio, photoSrc, sections, photos, photosHeading }) {
   const sm = useBreakpoint() === 'sm';
   const lg = useBreakpoint() === 'lg';
   const paragraphs = (bio || '').split(/\n\s*\n/).filter(Boolean);
@@ -62,6 +63,12 @@ export function MusicianProfile({ name, role, bio, photoSrc, sections }) {
             </ul>
           </div>
         ))}
+        {(photos || []).filter((p) => p.photo).length > 0 && (
+          <div style={{ marginTop: 26 }}>
+            <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 12 }}>{photosHeading || 'Zdjęcia'}</div>
+            <Gallery photos={photos.filter((p) => p.photo)} label={name} columns={{ sm: 2, md: 3, lg: 3 }} />
+          </div>
+        )}
       </div>
     </div>
   );

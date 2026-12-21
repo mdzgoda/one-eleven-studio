@@ -2,50 +2,5 @@
   "visible": true,
   "name": "Muzyka dawna",
   "intro": "",
-  "photos": [
-    {
-      "photo": "/uploads/muzyka-dawna-01.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-02.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-03.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-04.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-05.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-06.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-07.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-08.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-09.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-10.jpg",
-      "caption": ""
-    },
-    {
-      "photo": "/uploads/muzyka-dawna-11.jpg",
-      "caption": ""
-    }
-  ]
+  "photos": []
 }
