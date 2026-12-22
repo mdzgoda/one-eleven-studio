@@ -191,7 +191,7 @@ export function Home() {
             </div>
           )}
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${pick({ sm: 2, md: 3, lg: 6 }, bp)},1fr)`, gap: 14 }}>
-            {portfolio.map((p) => (
+            {portfolio.slice(0, 6).map((p) => (
               <PortfolioTile key={p.caption} {...p} />
             ))}
           </div>
