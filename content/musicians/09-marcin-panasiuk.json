@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/marcin-panasiuk.jpg",
+  "name": "Marcin Panasiuk",
+  "role": "Perkusja",
+  "bio": "Doświadczony perkusista sesyjny z 27-letnim stażem za zestawem, łączący rzemieślniczą precyzję z głębokim wyczuciem muzycznej przestrzeni.\n\nWieloletnia praktyka sceniczna i studyjna wykształciła u niego unikalne podejście do gry, w którym najważniejsza jest „służba piosence”, autentyczność oraz świadome operowanie czasem, oddechem i fakturą dźwięku. W studiu nagrań wyróżnia się wyjątkową czułością na dynamikę, żelaznym pulsem („groovem”) oraz przestrzenną dyscypliną. Dzięki dużej elastyczności i otwartości stylistycznej z łatwością odnajduje się zarówno w zwartych, rytmicznych strukturach, jak i w partiach wymagających subtelnego, organicznego tła.",
+  "sections": [
+    {
+      "heading": "Instrumentarium i specjalizacja",
+      "items": [
+        "Instrumentarium: zestaw perkusyjny (brzmienia akustyczne, studyjne i koncertowe) oraz wybrane instrumenty perkusyjne.",
+        "Stylistyka: funk, blues, jazz, rock, pop oraz muzyka rozrywkowa i autorska.",
+        "Charakterystyka wykonawcza: nienaganny puls i równość gry, wysoka wrażliwość dynamiczna, umiejętność budowania klimatu i przestrzeni w miksie."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Rejestracja profesjonalnych partii perkusyjnych dopasowanych ściśle do charakteru i emocji konkretnego utworu.",
+        "Współpraca przy produkcjach z pogranicza gatunków funk, blues, jazz, pop, rock oraz projektów singer-songwriter.",
+        "Budowanie spójnej sekcji rytmicznej oraz kształtowanie odpowiedniej faktury brzmieniowej bębnów (od gęstego groove’u po subtelne, przestrzenne podziały).",
+        "Wsparcie wykonawcze i aranżacyjne w doborze artykulacji, dynamiki oraz brzmienia zestawu perkusyjnego do założeń danej produkcji."
+      ]
+    }
+  ]
+}
