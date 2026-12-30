@@ -16,5 +16,23 @@
     "Ibanez 2618/12",
     "Ampeg V-4B Bass Head",
     "Ampeg SVT-212AV Cabinet"
+  ],
+  "sections": [
+    {
+      "heading": "Gitary klasyczne",
+      "items": [
+        "Gitara klasyczna lutnicza (pracownia Ireneusza Skoczki)",
+        "Casarez SLR-380 ST",
+        "Alhambra 7C Classical Guitar"
+      ]
+    },
+    {
+      "heading": "Gitary akustyczne i elektroakustyczne",
+      "items": [
+        "Ibanez M330 WN (rocznik 1982, elektroakustyczna)",
+        "Jasmine JD-37",
+        "Jasmine S-312 (12-strunowa)"
+      ]
+    }
   ]
 }

@@ -1,10 +1,43 @@
 {
   "visible": true,
   "title": "Instrumenty dawne, etniczne i efektowe (sound design)",
-  "items": [
-    "Monochord",
-    "Waterphone",
-    "Misy tybetańskie / himalajskie",
-    "Instrumenty dawne i rekonstrukcje historyczne"
+  "items": [],
+  "sections": [
+    {
+      "heading": "Smyczkowe (rekonstrukcje historyczne)",
+      "items": [
+        "Gęśle (gdańskie, opolskie)",
+        "Średniowieczna nyckelharfa z Wolina",
+        "XIII-wieczna lira z Trzebnicy",
+        "Fidel",
+        "Rebek",
+        "Suka biłgorajska"
+      ]
+    },
+    {
+      "heading": "Szarpane",
+      "items": [
+        "Lutnie",
+        "Harfy historyczne",
+        "Cytry"
+      ]
+    },
+    {
+      "heading": "Dęte",
+      "items": [
+        "Szałamaje",
+        "Ligawki",
+        "Rogi",
+        "Piszczałki i flety pasterskie"
+      ]
+    },
+    {
+      "heading": "Etniczne, rezonansowe i efektowe",
+      "items": [
+        "Monochord",
+        "Waterphone",
+        "Misy tybetańskie / himalajskie"
+      ]
+    }
   ]
 }
