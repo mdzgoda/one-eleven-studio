@@ -177,7 +177,19 @@ collections:
       - label: Pozycje
         name: items
         widget: list
+        required: false
         field: { label: Pozycja, name: item, widget: string }
+      - label: 'Podgrupy'
+        name: sections
+        widget: list
+        required: false
+        hint: 'Opcjonalne — np. "Wielkomembranowe (pojemnościowe)". Każda podgrupa ma własny nagłówek i pozycje.'
+        fields:
+          - { label: Nagłówek, name: heading, widget: string }
+          - label: Pozycje
+            name: items
+            widget: list
+            field: { label: Pozycja, name: item, widget: string }
 
   - name: musicians
     label: 'Muzycy sesyjni'

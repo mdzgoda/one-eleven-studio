@@ -1,0 +1,25 @@
+{
+  "visible": true,
+  "title": "Oprogramowanie studyjne (DAW i VST)",
+  "items": [],
+  "sections": [
+    {
+      "heading": "Stacje robocze (DAW)",
+      "items": [
+        "Steinberg Cubase",
+        "Ableton Live"
+      ]
+    },
+    {
+      "heading": "Instrumenty wirtualne i biblioteki brzmień (VST)",
+      "items": [
+        "Orchestral Tools – Berlin Orchestra (Full)",
+        "Spitfire Audio – BBC Symphony Orchestra (Core)",
+        "Vienna Symphonic Library (VSL)",
+        "EastWest – Hollywood Orchestra Opus Edition",
+        "Sonuscore – The Score",
+        "Native Instruments"
+      ]
+    }
+  ]
+}

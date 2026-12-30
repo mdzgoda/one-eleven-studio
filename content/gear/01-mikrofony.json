@@ -1,11 +1,45 @@
 {
   "visible": true,
-  "title": "Mikrofony",
-  "items": [
-    "System mikrofonowy DPA 4099 Core+ (4 sztuki) – Specjalizacja: Muzyka Klasyczna & Akustyczna",
-    "Neumann U47",
-    "Austrian Audio OC818",
-    "Warm Audio WA-44",
-    "Sennheiser MK4"
+  "title": "Mikrofony studyjne",
+  "items": [],
+  "sections": [
+    {
+      "heading": "Systemy instrumentalne (clip-on)",
+      "items": [
+        "4 × DPA 4099 CORE+ (system dedykowany do muzyki klasycznej, akustycznej oraz instrumentów etnicznych)"
+      ]
+    },
+    {
+      "heading": "Wielkomembranowe (pojemnościowe)",
+      "items": [
+        "Neumann U47",
+        "Neumann TLM 127",
+        "Austrian Audio OC818",
+        "2 × AKG C414",
+        "2 × Mic&Mod M87 (butikowa, sparowana para inspirowana klasycznym Neumannem U87)",
+        "Sennheiser MK4"
+      ]
+    },
+    {
+      "heading": "Wstęgowe (ribbon)",
+      "items": [
+        "Warm Audio WA-44"
+      ]
+    },
+    {
+      "heading": "Małomembranowe (pojemnościowe)",
+      "items": [
+        "3 × AKG C451",
+        "AKG C480 B",
+        "Shure SM81"
+      ]
+    },
+    {
+      "heading": "Dynamiczne (perkusja i instrumenty)",
+      "items": [
+        "Sennheiser e602",
+        "3 × Sennheiser e604"
+      ]
+    }
   ]
 }

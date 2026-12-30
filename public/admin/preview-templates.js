@@ -253,7 +253,19 @@ function RoomPreview({ entry }) {
 
 function GearPreview({ entry }) {
   var d = val(entry, []) || {};
-  var items = d.items || [];
+  function tags(items) {
+    return h(
+      'div',
+      { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } },
+      (items || []).map(function (item, i) {
+        return h(
+          'span',
+          { key: i, style: { fontFamily: 'var(--font-body)', fontSize: 13, padding: '7px 13px', border: '1px solid var(--border-strong)', color: 'var(--text-secondary)' } },
+          item
+        );
+      })
+    );
+  }
   return h(
     EntryFrame,
     { label: 'Grupa sprzętu — strona i sekcja "Sprzęt"', hidden: d.visible === false },
@@ -261,17 +273,15 @@ function GearPreview({ entry }) {
       'div',
       { style: { padding: '28px 24px' } },
       h('div', { style: { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16, marginBottom: 12 } }, d.title),
-      h(
-        'div',
-        { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } },
-        items.map(function (item, i) {
-          return h(
-            'span',
-            { key: i, style: { fontFamily: 'var(--font-body)', fontSize: 13, padding: '7px 13px', border: '1px solid var(--border-strong)', color: 'var(--text-secondary)' } },
-            item
-          );
-        })
-      )
+      tags(d.items),
+      (d.sections || []).map(function (s, i) {
+        return h(
+          'div',
+          { key: i, style: { marginTop: 14 } },
+          h('div', { style: { fontSize: 12, textTransform: 'uppercase', color: 'var(--text-tertiary)', marginBottom: 8 } }, s.heading),
+          tags(s.items)
+        );
+      })
     )
   );
 }

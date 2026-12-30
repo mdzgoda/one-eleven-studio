@@ -2,7 +2,7 @@ import { Navigate } from 'react-router-dom';
 import { NavHeader } from '../components/navigation/NavHeader';
 import { Footer } from '../components/navigation/Footer';
 import { Eyebrow } from '../components/core/Eyebrow';
-import { Tag } from '../components/core/Tag';
+import { GearGroup } from '../components/cards/GearGroup';
 import { site, gearGroups } from '../content';
 import { useBreakpoint, pick } from '../hooks/useBreakpoint';
 
@@ -30,14 +30,7 @@ export function Gear() {
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: `repeat(${pick({ sm: 1, md: 2, lg: 2 }, bp)},1fr)`, gap: sm ? '26px' : '40px 56px' }}>
           {gearGroups.map((g) => (
-            <div key={g.title}>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18, marginBottom: 14 }}>{g.title}</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {g.items.map((i) => (
-                  <Tag key={i}>{i}</Tag>
-                ))}
-              </div>
-            </div>
+            <GearGroup key={g.title} {...g} />
           ))}
         </div>
       </div>

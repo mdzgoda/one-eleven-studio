@@ -2,7 +2,7 @@ import { NavHeader } from '../components/navigation/NavHeader';
 import { Footer } from '../components/navigation/Footer';
 import { Button } from '../components/core/Button';
 import { Eyebrow } from '../components/core/Eyebrow';
-import { Tag } from '../components/core/Tag';
+import { GearGroup } from '../components/cards/GearGroup';
 import { RoomCard } from '../components/cards/RoomCard';
 import { MusiciansList } from '../components/cards/MusiciansList';
 import { PortfolioTile } from '../components/cards/PortfolioTile';
@@ -128,14 +128,7 @@ export function Home() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${pick({ sm: 1, md: 2, lg: 2 }, bp)},1fr)`, gap: sm ? '26px' : '30px 56px' }}>
             {gearGroups.map((g) => (
-              <div key={g.title}>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16, marginBottom: 12 }}>{g.title}</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {g.items.map((i) => (
-                    <Tag key={i}>{i}</Tag>
-                  ))}
-                </div>
-              </div>
+              <GearGroup key={g.title} titleSize={16} {...g} />
             ))}
           </div>
         </div>

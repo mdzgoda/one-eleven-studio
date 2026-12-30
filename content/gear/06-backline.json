@@ -1,0 +1,31 @@
+{
+  "visible": true,
+  "title": "Backline basowy i gitary vintage",
+  "items": [],
+  "sections": [
+    {
+      "heading": "Wzmacniacze basowe (heady)",
+      "items": [
+        "Ampeg SVT-VR – w pełni lampowy klasyk o mocy 300 W.",
+        "Ampeg SVT-2 PRO – w pełni lampowa konstrukcja o mocy 300 W z rozbudowaną korekcją.",
+        "Gallien-Krueger 1001RB – tranzystorowy wzmacniacz z funkcją bi-ampingu (400 W przy 8 Ω / 600 W przy 4 Ω)."
+      ]
+    },
+    {
+      "heading": "Kolumny basowe",
+      "items": [
+        "2 × Ampeg SVT-810E – dwie kultowe „lodówki” (800 W, 4 Ω, 8 głośników 10\" każda).",
+        "SWR Big Ben – kolumna subbasowa z pojedynczym głośnikiem 18\" (400 W, 8 Ω)."
+      ]
+    },
+    {
+      "heading": "Gitary basowe (kolekcja USA Vintage)",
+      "items": [
+        "Fender Musicmaster Bass (USA, rocznik 1972)",
+        "Fender Precision Bass (USA, rocznik 1975)",
+        "Fender Jazz Bass (USA, rocznik 1977)",
+        "Fender Mustang Bass (USA, rocznik 1978)"
+      ]
+    }
+  ]
+}
