@@ -161,7 +161,7 @@ function SitePreview({ entry, getAsset }) {
       h('div', { style: { fontSize: 12, color: 'var(--text-tertiary)', lineHeight: 1.7 } },
         [classicalPage.spaceHeading, classicalPage.audienceHeading, classicalPage.whyHeading].filter(Boolean).map(function (t, i) { return h('div', { key: i }, '• ', t); })
       ),
-      h('div', { style: { fontSize: 12, color: 'var(--text-quiet)', marginTop: 10 } }, 'Zdjęcia sali: ', (classicalPage.photos || []).length, ' · Przycisk: ', classicalPage.ctaLabel)
+      h('div', { style: { fontSize: 12, color: 'var(--text-quiet)', marginTop: 10 } }, 'Zdjęcia sali: ', (classicalPage.photos || []).length, classicalPage.photosCaption ? ' (' + classicalPage.photosCaption + ')' : '', ' · Przycisk: ', classicalPage.ctaLabel)
     ),
 
     h(SectionLabel, null, 'Strona: Realizacje (/work)', home.showWork === false && h(HiddenBadge)),

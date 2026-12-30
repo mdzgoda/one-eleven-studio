@@ -64,10 +64,13 @@ export function Classical() {
           <div style={{ display: 'grid', gridTemplateColumns: photos.length === 1 || sm ? '1fr' : 'repeat(2,1fr)', gap: 14, marginTop: sm ? 36 : 56 }}>
             {photos.map((src, i) => (
               <div key={src} style={{ aspectRatio: photos.length === 1 || (i === 0 && photos.length === 3 && !sm) ? '16/8' : '16/10', gridColumn: i === 0 && photos.length === 3 && !sm ? '1 / -1' : 'auto', background: 'var(--surface-media)', overflow: 'hidden' }}>
-                <img src={src} alt={page.spaceHeading} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <img src={src} alt={page.photosCaption || page.spaceHeading} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             ))}
           </div>
+        )}
+        {photos.length > 0 && page.photosCaption && (
+          <p style={{ fontSize: 12, color: 'var(--text-tertiary)', lineHeight: 1.5, margin: '10px 0 0' }}>{page.photosCaption}</p>
         )}
 
         <Block heading={page.spaceHeading} intro={page.spaceIntro} items={page.spaceItems} bp={bp} />

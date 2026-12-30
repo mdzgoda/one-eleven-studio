@@ -70,6 +70,7 @@ collections:
                 required: false
                 hint: 'Opcjonalne — 2–3 szerokie zdjęcia pustej sali widowiskowej. Bez zdjęć sekcja się nie wyświetla.'
                 field: { label: Zdjęcie, name: photo, widget: image }
+              - { label: 'Podpis pod zdjęciami', name: photosCaption, widget: string, required: false, hint: 'Mały tekst pod zdjęciami sali' }
               - { label: 'Nagłówek — przestrzeń', name: spaceHeading, widget: string }
               - { label: 'Wstęp — przestrzeń', name: spaceIntro, widget: text, required: false }
               - label: 'Przestrzeń — punkty'
