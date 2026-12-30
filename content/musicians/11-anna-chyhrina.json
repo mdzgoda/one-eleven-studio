@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/anna-chyhrina.jpg",
+  "name": "Anna Chyhrina",
+  "role": "Skrzypce",
+  "bio": "Muzyk sesyjny, skrzypaczka oraz kameralistka, absolwentka studiów magisterskich na kierunku instrumentalistyka Akademii Sztuki w Szczecinie, zdobywająca wykształcenie muzyczne również w Kijowie.\n\nWszechstronna instrumentalistka łącząca gruntowne, klasyczne przygotowanie warsztatowe i doświadczenie sceniczne z otwartością na różnorodne stylistyki oraz współczesne formy ekspresji artystycznej. W studiu nagrań oferuje najwyższą precyzję techniczną, wrażliwość interpretacyjną oraz świadome kształtowanie barwy i charakteru dźwięku. Swobodnie porusza się między szlachetną, klasyczną elegancją brzmienia skrzypiec a nowoczesnymi, wyrazistymi środkami wyrazu, bez trudu dopasowując swoją grę do zamysłu kompozytora i producenta.",
+  "sections": [
+    {
+      "heading": "Instrumentarium i specjalizacja",
+      "items": [
+        "Instrumentarium: skrzypce akustyczne (brzmienia solowe, kameralne oraz sekcyjne / orkiestrowe).",
+        "Stylistyka: muzyka klasyczna, filmowa, teatralna, rozrywkowa oraz projekty współczesne i autorskie.",
+        "Charakterystyka wykonawcza: nienaganna intonacja, plastyczność brzmienia i artykulacji, umiejętność budowania zarówno subtelnych, lirycznych teł, jak i ekspresyjnych linii melodycznych."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Rejestracja profesjonalnych partii skrzypiec (partie solowe, wiodące tematy, tła oraz wielowarstwowe sekcje smyczkowe) do zróżnicowanych projektów muzycznych.",
+        "Współpraca przy produkcjach z pogranicza muzyki klasycznej, filmowej, gier wideo, muzyki teatralnej oraz rozrywkowej.",
+        "Udział w nagraniach kameralnych i orkiestrowych wymagających spójności stylistycznej, wysokiej precyzji wykonawczej i dbałości o detale brzmieniowe.",
+        "Wsparcie wykonawcze w doborze artykulacji, barwy oraz interpretacji partii smyczkowych do założeń i charakteru danej produkcji."
+      ]
+    }
+  ]
+}
