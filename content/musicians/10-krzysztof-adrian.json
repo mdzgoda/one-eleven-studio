@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/krzysztof-adrian.jpg",
+  "name": "Krzysztof Adrian",
+  "role": "Kompozytor · Gitara klasyczna",
+  "bio": "Kompozytor niezależny, specjalizujący się w tworzeniu współczesnych, autorskich utworów na gitarę klasyczną (twórca m.in. kompozycji „Cykady z Castel del Piano”).\n\nW swojej twórczości poszukuje nowych możliwości brzmieniowych instrumentu, łącząc jego tradycyjne, szlachetne walory z nowoczesnym językiem muzycznym. Interesuje go dialog między klasyczną formą a współczesną ekspresją – odkrywanie nieoczywistych harmonii, barw oraz struktur dźwiękowych, przy jednoczesnym zachowaniu wyrazistej narracji i melodyjności. Działając w pełni niezależnie, tworzy oryginalny katalog kompozycji, które mogą stanowić unikalną oprawę muzyczną lub punkt wyjścia do nagrań studyjnych w wykonaniu naszych instrumentalistów.",
+  "sections": [
+    {
+      "heading": "Specjalizacja i twórczość",
+      "items": [
+        "Instrument i stylistyka: współczesna muzyka autorska na gitarę klasyczną – połączenie szlachetnej tradycji z nowoczesną harmonią, eksperymentem barwowym i wyrazistą narracją.",
+        "Katalog autorski: zbiór gotowych, oryginalnych kompozycji (stale poszerzany o nowe utwory), dostępnych do wykorzystania i nagrania w warunkach studyjnych.",
+        "Notacja muzyczna: przygotowywanie profesjonalnych zapisów nutowych i partytur do własnych kompozycji."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Udostępnianie autorskich kompozycji na gitarę klasyczną do wykorzystania w filmach, animacjach, słuchowiskach, spektaklach teatralnych, grach wideo oraz projektach multimedialnych.",
+        "Przygotowywanie kompletnych zapisów nutowych (partytur) umożliwiających profesjonalną rejestrację jego utworów w studiu przez współpracujących z nami gitarzystów sesyjnych.",
+        "Współpraca przy tworzeniu kameralnych, ilustracyjnych i narracyjnych ścieżek dźwiękowych opartych na jego istniejącym lub bieżącym dorobku kompozytorskim.",
+        "Konsultacje merytoryczne i autorskie w zakresie interpretacji, barwy oraz struktury jego kompozycji podczas realizacji nagrań."
+      ]
+    }
+  ]
+}
