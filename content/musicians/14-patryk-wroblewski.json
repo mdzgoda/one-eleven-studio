@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/patryk-wroblewski.jpg",
+  "name": "Patryk Wróblewski",
+  "role": "Kompozytor · Wokal · Akordeon",
+  "bio": "Kompozytor, aranżer, dyrygent chóralny oraz muzyk sesyjny (wokalista, akordeonista), laureat Ogólnopolskiego Konkursu Kompozytorskiego Legnica Cantat (2024) oraz zdobywca Złotego Pasma na turnieju chórów w Chełmnie (absolwent dyrygentury chóralnej oraz akordeonu, student wokalistyki oraz teorii i kompozycji Akademii Sztuki w Szczecinie).\n\nWszechstronny twórca i wykonawca łączący głęboką wiedzę teoretyczno-kompozytorską z bogatą praktyką dyrygencką, wokalną oraz instrumentalną. W pracy studyjnej i produkcyjnej wyróżnia się znakomitym wyczuciem faktury chóralnej, polifonii oraz szlachetnego brzmienia zespołowego. Dzięki połączeniu warsztatu kompozytora z doświadczeniem pracy nad wielkimi formami wokalno-instrumentalnymi (m.in. dziełami Bacha, Haendla czy Pergolesiego), potrafi kompleksowo wesprzeć produkcję – od stworzenia autorskiej kompozycji lub profesjonalnej aranżacji na chór, aż po wykonanie partii wokalnych i akordeonowych.",
+  "sections": [
+    {
+      "heading": "Instrumentarium i specjalizacja",
+      "items": [
+        "Kompozycja i aranżacja: tworzenie oryginalnych kompozycji na zamówienie, pisanie profesjonalnych aranżacji chóralnych i wokalno-instrumentalnych oraz przygotowywanie partytur.",
+        "Instrumentarium i głos: wokal (śpiew solowy i chóralny), akordeon (brzmienia klasyczne, kameralne i ilustracyjne) oraz kierownictwo muzyczne / dyrygentura sesyjna.",
+        "Stylistyka: muzyka chóralna, sakralna, klasyczna, oratoryjna, filmowa, teatralna oraz projekty autorskie i kameralne."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Tworzenie dedykowanych kompozycji na zamówienie (utwory chóralne, wokalno-instrumentalne, muzyka ilustracyjna do filmów, gier wideo i spektakli) oraz udostępnianie własnego katalogu utworów.",
+        "Pisanie profesjonalnych aranżacji i opracowań na chóry oraz zespoły wokalne, z pełnym przygotowaniem materiałów nutowych (partytur i głosów) do nagrań.",
+        "Rejestracja profesjonalnych partii wokalnych (partie solowe, wielogłosowe chóry studyjne) oraz partii akordeonu do zróżnicowanych projektów muzycznych.",
+        "Merytoryczne wsparcie producenckie, przygotowanie i prowadzenie (dyrygowanie) zespołów wokalnych i kameralnych podczas realizacji nagrań w studiu."
+      ]
+    }
+  ]
+}

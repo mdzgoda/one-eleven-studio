@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "photoSrc": "/uploads/kalina-massier.jpg",
+  "name": "Kalina Massier",
+  "role": "Wiolonczela · Kompozycja",
+  "bio": "Muzyk sesyjny, wiolonczelistka oraz kompozytorka z międzynarodowym doświadczeniem scenicznym (studentka Akademii Sztuki w Szczecinie w klasie prof. dr. hab. Tomasza Szczęsnego, uczestniczka festiwali muzyki współczesnej w Pradze i Ostrawie oraz tras koncertowych w Niemczech i Chinach).\n\nWszechstronna artystka łącząca głęboką wrażliwość muzyczną z wyrazistą energią sceniczną, dla której nadrzędną wartością w dźwięku jest autentyczność oraz budowanie opowieści zostającej z odbiorcą na dłużej. W studiu nagrań oferuje szlachetne, pełne emocji brzmienie wiolonczeli, doskonałe wyczucie formy oraz otwartość na nieszablonowe rozwiązania artystyczne. Doświadczenie kompozytorskie pozwala jej szerzej spojrzeć na strukturę utworu i precyzyjnie dopasować charakter swoich partii do narracji danej produkcji.",
+  "sections": [
+    {
+      "heading": "Instrumentarium i specjalizacja",
+      "items": [
+        "Instrumentarium: wiolonczela akustyczna (brzmienia solowe, kameralne oraz sekcyjne / orkiestrowe).",
+        "Stylistyka: muzyka klasyczna, współczesna, filmowa, teatralna oraz projekty autorskie i ilustracyjne.",
+        "Charakterystyka wykonawcza: bogate, emocjonalne brzmienie, wysoka wrażliwość interpretacyjna, doświadczenie w wykonawstwie muzyki nowej oraz zmysł kompozytorski."
+      ]
+    },
+    {
+      "heading": "Zakres współpracy studyjnej",
+      "items": [
+        "Rejestracja profesjonalnych partii wiolonczeli (partie solowe, wiodące tematy, nastrojowe tła oraz wielowarstwowe sekcje smyczkowe) do zróżnicowanych projektów muzycznych.",
+        "Współpraca przy produkcjach z pogranicza muzyki klasycznej, współczesnej, filmowej, gier wideo, spektakli teatralnych oraz nagrań autorskich.",
+        "Udział w nagraniach kameralnych i orkiestrowych wymagających spójności brzmieniowej, plastyczności artykulacji oraz głębokiego wyrazu artystycznego.",
+        "Wsparcie wykonawcze i kompozytorskie w doborze barwy, środków artykulacyjnych oraz narracji partii wiolonczelowych do założeń konkretnego utworu."
+      ]
+    }
+  ]
+}
